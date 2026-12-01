@@ -976,8 +976,8 @@
   /* ==========================================================================
      Ekran: Katalog
      ========================================================================== */
-  const PARAM = { cat: 'cat', fam: 'seria', shape: 'ksztalt', size: 'rozmiar', color: 'kolor', brand: 'marka', gama: 'gama' };
-  const C = { q: '', f: { cat: [], fam: [], shape: [], size: [], color: [], brand: [], gama: [] }, sort: 'seria', view: 'grid', limit: 24, open: {} };
+  const PARAM = { cat: 'cat', fam: 'seria', shape: 'ksztalt', size: 'rozmiar', height: 'wysokosc', color: 'kolor', brand: 'marka', gama: 'gama' };
+  const C = { q: '', f: { cat: [], fam: [], shape: [], size: [], height: [], color: [], brand: [], gama: [] }, sort: 'seria', view: 'grid', limit: 24, open: {} };
   const COLORS = (function () {
     const m = {};
     SP.products.forEach(function (p) { if (p.c) { m[p.c] = m[p.c] || { v: p.c, l: p.c, hx: p.hx, n: 0 }; m[p.c].n++; } });
@@ -1000,6 +1000,12 @@
       return m[k];
     }).sort(function (a, b) { return a.s - b.s; });
   })();
+  /* 01.12: wysokość produktu (pole h, cm; „5/3” = dwie wysokości, np. przód/tył) — rosnąco */
+  const HEIGHTS = (function () {
+    const m = {};
+    SP.products.forEach(function (p) { if (p.h != null && p.h !== '') { const k = String(p.h); m[k] = m[k] || { v: k, l: k.replace(/\./g, ',') + ' cm', n: 0 }; m[k].n++; } });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return parseFloat(a.v) - parseFloat(b.v) || a.v.localeCompare(b.v); });
+  })();
   const GAMY = ['A', 'B', 'C', 'L', 'M', 'X'].concat(SP.products.some(function (p) { return !p.g; }) ? ['brak'] : []);   // wg eksportu LM z 26.11.2026; „nie podano” tylko, gdy jakiś indeks nie ma gamy
   const FACETS = [
     { id: 'brand', label: 'Marka', get: function (p) { return p.brand; }, opts: [{ v: 'Schedpol', l: 'Schedpol' }, { v: 'Sensea', l: 'Sensea' }] },
@@ -1007,6 +1013,7 @@
     { id: 'fam', label: 'Seria', get: function (p) { return p.fam; }, opts: SP.series.map(function (s) { return { v: s.fam, l: s.fam, n: SP.products.filter(function (p) { return p.fam === s.fam; }).length }; }).sort(function (a, b) { return b.n - a.n || a.l.localeCompare(b.l, 'pl'); }), collapse: 8 },   // najwięcej produktów u góry
     { id: 'shape', label: 'Kształt', get: function (p) { return p.shape; }, opts: ['kwadratowy', 'prostokątny', 'półokrągły', 'pięciokątny'].map(function (v) { return { v: v, l: cap(v) }; }) },
     { id: 'size', label: 'Rozmiar (długość × szerokość)', get: function (p) { return sizeKey(p); }, opts: SIZES, collapse: 10, mono: true, hideZero: true },
+    { id: 'height', label: 'Wysokość', get: function (p) { return p.h != null ? String(p.h) : ''; }, opts: HEIGHTS, collapse: 8, mono: true, hideZero: true },
     { id: 'color', label: 'Kolor', get: function (p) { return p.c; }, opts: COLORS, collapse: 7 },
     { id: 'gama', label: 'Gama LM', get: function (p) { return p.g || 'brak'; }, opts: GAMY.map(function (g) { return { v: g, l: g === 'brak' ? 'nie podano' : g, mono: g !== 'brak' }; }),
       hint: 'Gama wg eksportu referencji LM z 26.11.2026.' }
