@@ -1001,9 +1001,11 @@
     }).sort(function (a, b) { return a.s - b.s; });
   })();
   /* 01.12: wysokość produktu (pole h, cm; „5/3” = dwie wysokości, np. przód/tył) — rosnąco */
+  const H_MERGE = { '5/3': '5' };   // 01.12 (decyzja użytkownika): „5/3 cm” w filtrze razem z „5 cm”
+  function hKey(p) { if (p.h == null || p.h === '') return ''; const k = String(p.h); return H_MERGE[k] || k; }
   const HEIGHTS = (function () {
     const m = {};
-    SP.products.forEach(function (p) { if (p.h != null && p.h !== '') { const k = String(p.h); m[k] = m[k] || { v: k, l: k.replace(/\./g, ',') + ' cm', n: 0 }; m[k].n++; } });
+    SP.products.forEach(function (p) { if (p.h != null && p.h !== '') { const k = hKey(p); m[k] = m[k] || { v: k, l: k.replace(/\./g, ',') + ' cm', n: 0 }; m[k].n++; } });
     return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return parseFloat(a.v) - parseFloat(b.v) || a.v.localeCompare(b.v); });
   })();
   const GAMY = ['A', 'B', 'C', 'L', 'M', 'X'].concat(SP.products.some(function (p) { return !p.g; }) ? ['brak'] : []);   // wg eksportu LM z 26.11.2026; „nie podano” tylko, gdy jakiś indeks nie ma gamy
@@ -1013,7 +1015,7 @@
     { id: 'fam', label: 'Seria', get: function (p) { return p.fam; }, opts: SP.series.map(function (s) { return { v: s.fam, l: s.fam, n: SP.products.filter(function (p) { return p.fam === s.fam; }).length }; }).sort(function (a, b) { return b.n - a.n || a.l.localeCompare(b.l, 'pl'); }), collapse: 8 },   // najwięcej produktów u góry
     { id: 'shape', label: 'Kształt', get: function (p) { return p.shape; }, opts: ['kwadratowy', 'prostokątny', 'półokrągły', 'pięciokątny'].map(function (v) { return { v: v, l: cap(v) }; }) },
     { id: 'size', label: 'Rozmiar (długość × szerokość)', get: function (p) { return sizeKey(p); }, opts: SIZES, collapse: 10, mono: true, hideZero: true },
-    { id: 'height', label: 'Wysokość', get: function (p) { return p.h != null ? String(p.h) : ''; }, opts: HEIGHTS, collapse: 8, mono: true, hideZero: true },
+    { id: 'height', label: 'Wysokość', get: hKey, opts: HEIGHTS, collapse: 8, mono: true, hideZero: true },
     { id: 'color', label: 'Kolor', get: function (p) { return p.c; }, opts: COLORS, collapse: 7 },
     { id: 'gama', label: 'Gama LM', get: function (p) { return p.g || 'brak'; }, opts: GAMY.map(function (g) { return { v: g, l: g === 'brak' ? 'nie podano' : g, mono: g !== 'brak' }; }),
       hint: 'Gama wg eksportu referencji LM z 26.11.2026.' }
