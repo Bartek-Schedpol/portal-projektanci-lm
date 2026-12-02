@@ -12,3 +12,10 @@ Kolejność (TMP = dowolny pusty folder roboczy):
   9_publikacja_github.py                 -> odtwarza folder "github-portal-lm" (repo Bartek-Schedpol/portal-lm-projektanci);
                                             potem w nim: git add -A, git commit, git push
 Ścieżki do materiałów są wpisane na stałe w skryptach (folder "18. Leroy Merlin - Portal\materiały").
+
+
+01.12.2026 — WSPÓLNY SILNIK PORTALI SIECI (skill portal-projektanta-sieci, Claude Apk\skills\portal-projektanta-sieci)
+Ten portal (LM) jest wzorcem silnika. Wszystko, co zależy od sieci (nazwa, kolory, logo, klucz produktu, teksty, gama, warunki,
+asortyment, reguły serii, wersje kart PDF i modeli 3D, repozytorium, statystyki) jest w assets/siec.js; tłumaczenia tych tekstów
+w _narzedzia/slownik_siec.txt. Wersja kart PDF: siec.js -> pliki.wersjaKart (wcześniej KARTY_V w a.js).
+Poprawki kodu rób tutaj, do innych sieci przenosi je skrypt skilla synchronizuj_silnik.py. Oryginały sprzed zmiany: _kopie/przed-silnikiem-20261201.

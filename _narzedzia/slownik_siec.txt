@@ -1,0 +1,46 @@
+# Słownik tekstów zależnych od sieci: PL | EN | RO (format jak w 18_slownik.py; RO tylko, gdy sieć ma wersję RO —
+# dla sieci bez RO trzecia kolumna może powtarzać EN). Teksty PL muszą być identyczne z tymi w assets/siec.js (teksty, gama, karta)
+# i na stronie Start (v2/index.html). Sieć: Leroy Merlin. 18_slownik.py dokleja ten plik do słownika silnika.
+[EXACT]
+Rysunki techniczne, modele {n}D i karty produktów do każdej pozycji z oferty Leroy Merlin — wyszukasz je po numerze ref. LM. | Technical drawings, 3D models and product sheets for every item in the Leroy Merlin range — find them by LM reference number. | Desene tehnice, modele 3D și fișe de produs pentru fiecare articol din oferta Leroy Merlin — le găsești după numărul de referință LM.
+Znajdź produkt po numerze ref. LM | Find a product by LM ref. number | Găsește un produs după nr. ref. LM
+Wpisz nr ref. LM, kod EAN albo wymiar brodzika — od razu zobaczysz komplet plików. | Enter the LM ref. number, EAN code or tray size — you'll see the full set of files right away. | Introdu nr. ref. LM, codul EAN sau dimensiunea cădiței — vei vedea imediat setul complet de fișiere.
+Szukaj po nr ref. LM, kodzie EAN lub wymiarze | Search by LM ref. number, EAN code or size | Caută după nr. ref. LM, cod EAN sau dimensiune
+{n} lat współpracy z Leroy Merlin | {n} years of cooperation with Leroy Merlin | {n} de ani de colaborare cu Leroy Merlin
+Strefa projektanta zbiera w jednym miejscu dane techniczne produktów Schedpol i Sensea dostępnych w Leroy Merlin. | The designer zone brings together technical data for Schedpol and Sensea products available at Leroy Merlin. | Zona designerului reunește datele tehnice ale produselor Schedpol și Sensea disponibile la Leroy Merlin.
+Każda pozycja ma numer ref. LM, wymiary, rysunek z pozycją odpływu i model {n}D. | Every item has an LM ref. number, dimensions, a drawing with the drain position and a 3D model. | Fiecare articol are nr. ref. LM, dimensiuni, desen cu poziția scurgerii și model 3D.
+Numer ref. LM i gama przy każdej pozycji | LM ref. number and range for every item | Nr. ref. LM și gama pentru fiecare articol
+produktów w ofercie LM | products in the LM range | produse în oferta LM
+Nowe serie w ofercie Leroy Merlin | New series in the Leroy Merlin range | Serii noi în oferta Leroy Merlin
+Oferta w Leroy Merlin | Range at Leroy Merlin | Oferta la Leroy Merlin
+Numer referencyjny Leroy Merlin | Leroy Merlin reference number (Poland) | Număr de referință Leroy Merlin (Polonia)
+Cena i dostępność: w systemie sklepu Leroy Merlin. | Price and availability: in the Leroy Merlin store system. | Preț și disponibilitate: în sistemul magazinului Leroy Merlin.
+Gama LM | LM range | Gama LM
+Montaż · treść wygenerowana przez AI · film Leroy Merlin | Installation · AI-generated content · Leroy Merlin video | Montaj · conținut generat de AI · videoclip Leroy Merlin
+Kopiuj nr ref. LM | Copy LM ref. no. | Copiază nr. ref. LM
+Karta gwarancyjna Stabilsound v{n} — marka katalogowa Schedpol, nie dotyczy indeksów LM | Stabilsound warranty card v{n} (PL) — Schedpol catalogue brand, not for LM items | Certificat de garanție Stabilsound v{n} (PL) — marcă de catalog Schedpol, nu se aplică articolelor LM
+Gama wg eksportu referencji LM z {n}.{n}. | Range per LM reference export of {n}.{n}. | Gama conform exportului de referințe LM din {n}.{n}.
+Gama Leroy Merlin wg eksportu referencji z {n}.{n} | Leroy Merlin range per reference export of {n}.{n} | Gama Leroy Merlin conform exportului de referințe din {n}.{n}
+Katalog · oferta w Leroy Merlin | Catalogue · Leroy Merlin range | Catalog · oferta Leroy Merlin
+{n} produktów w {n} seriach. Każda pozycja ma numer ref. LM, wymiary i komplet plików do projektu. Gama wg eksportu referencji LM z {n}.{n}. | {n} products in {n} series. Every item has an LM ref. number, dimensions and a complete set of project files. Range per LM reference export of {n}.{n}. | {n} produse în {n} serii. Fiecare articol are nr. ref. LM, dimensiuni și un set complet de fișiere pentru proiect. Gama conform exportului de referințe LM din {n}.{n}.
+Usuń część filtrów albo zmień frazę. Numer ref. LM ma {n} cyfr — wpisz go w całości, np. {n}. | Remove some filters or change the phrase. The LM ref. number has {n} digits — enter it in full, e.g. {n}. | Elimină unele filtre sau schimbă termenul. Nr. ref. LM are {n} cifre — introdu-l complet, ex. {n}.
+Wszystkie indeksy w ofercie LM | All items in the LM range | Toate articolele din oferta LM
+Nie dotyczy indeksów LM | Not for LM items | Nu se aplică articolelor LM
+· instrukcje montażu przypisane do serii, karta gwarancyjna Stabilsafe v{n} do wszystkich indeksów LM | · installation manuals assigned to series, Stabilsafe warranty card v{n} for all LM items (all in Polish) | · instrucțiuni de montaj atribuite seriilor, certificat de garanție Stabilsafe v{n} pentru toate articolele LM (toate în limba poloneză)
+Materiały szkoleniowe Schedpol dla projektantów i zespołów Leroy Merlin: {n} filmów z kanału YouTube Schedpol, prezentacje i katalog produktów. | Schedpol training materials for designers and Leroy Merlin teams: {n} videos from the Schedpol YouTube channel, presentations and the product catalogue (all in Polish). | Materiale de instruire Schedpol pentru designeri și echipele Leroy Merlin: {n} videoclipuri de pe canalul YouTube Schedpol, prezentări și catalogul de produse (toate în limba poloneză).
+Przegląd Produktów LM | LM Product Overview | Prezentare generală a produselor LM
+Prezentacja LM PRO | LM PRO presentation | Prezentare LM PRO
+Katalog produktów Schedpol i Sensea w ofercie Leroy Merlin — serie, wymiary, kolory, numery ref. LM, gwarancje z zakresem. Wydanie {n} · PDF, {n} stron, {n} MB. | Catalogue of Schedpol and Sensea products in the Leroy Merlin range — series, sizes, colours, LM ref. numbers, warranties with scope. Edition {n} · PDF in Polish, {n} pages, {n} MB. | Catalogul produselor Schedpol și Sensea din oferta Leroy Merlin — serii, dimensiuni, culori, nr. ref. LM, garanții cu domeniu. Ediția {n} · PDF în poloneză, {n} pagini, {n} MB.
+Katalog produktów Schedpol i Sensea w ofercie Leroy Merlin — serie, wymiary, kolory, numery ref. LM, gwarancje z zakresem. Wydanie {n}.{n} · PDF, {n} stron, {n} MB. | Catalogue of Schedpol and Sensea products in the Leroy Merlin range — series, sizes, colours, LM ref. numbers, warranties with scope. Edition {n}.{n} · PDF in Polish, {n} pages, {n} MB. | Catalogul produselor Schedpol și Sensea din oferta Leroy Merlin — serii, dimensiuni, culori, nr. ref. LM, garanții cu domeniu. Ediția {n}.{n} · PDF în poloneză, {n} pagini, {n} MB.
+Schedpol dla Leroy Merlin: firma, współpraca, technologie brodzików, oferta w LM i rynek PRO. Wydanie {n}.{n} · PDF, {n} slajdy, {n} MB. | Schedpol for Leroy Merlin: company, cooperation, shower tray technologies, LM range and the PRO market. Edition {n}.{n} · PDF in Polish, {n} slides, {n} MB. | Schedpol pentru Leroy Merlin: companie, colaborare, tehnologii de cădițe, oferta LM și piața PRO. Ediția {n}.{n} · PDF în poloneză, {n} diapozitive, {n} MB.
+Filmy są osadzone z serwisu YouTube (tryb bez plików cookie do chwili odtworzenia) oraz z odtwarzacza Leroy Merlin. | Videos are embedded from YouTube (no cookies until played) and from the Leroy Merlin player. | Videoclipurile sunt încorporate din YouTube (fără cookie-uri până la redare) și din playerul Leroy Merlin.
+Nr ref. LM, EAN, seria, wymiar, kolor… | LM ref. no., EAN, series, size, colour… | Nr. ref. LM, EAN, serie, dimensiune, culoare…
+Anna Nowak · projektantka · LM Poznań | Anna Nowak · designer · LM Poznań | Anna Nowak · designer · LM Poznań
+Konto: Anna Nowak, projektantka, LM Poznań | Account: Anna Nowak, designer, LM Poznań | Cont: Anna Nowak, designer, LM Poznań
+Dane produktów: oferta Schedpol i Sensea dostępna w Leroy Merlin. Ceny i dostępność: w systemie sklepu. | Product data: Schedpol and Sensea range available at Leroy Merlin. Prices and availability: in the store system. | Date despre produse: oferta Schedpol și Sensea disponibilă la Leroy Merlin. Prețuri și disponibilitate: în sistemul magazinului.
+Numer ref. LM ma {n} cyfr. Możesz też wpisać serię i wymiar, np. Balans {n}×{n}. | The LM ref. number has {n} digits. You can also enter a series and size, e.g. Balans {n}×{n}. | Nr. ref. LM are {n} cifre. Poți introduce și seria și dimensiunea, ex. Balans {n}×{n}.
+30 lat współpracy Schedpol i Leroy Merlin | 30 years of Schedpol and Leroy Merlin cooperation | 30 de ani de colaborare Schedpol și Leroy Merlin
+Produkty z oferty w Leroy Merlin, które można dobrać do tej serii w projekcie. | Products from the Leroy Merlin range that can be combined with this series in a project. | Produse din oferta Leroy Merlin care pot fi combinate cu această serie în proiect.
+Czarny mat · LM {n} | Black matt · LM {n} | Negru mat · LM {n}
+[PHRASES]
+Leroy Merlin | Leroy Merlin | Leroy Merlin

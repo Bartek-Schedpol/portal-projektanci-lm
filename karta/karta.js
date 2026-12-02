@@ -1,42 +1,25 @@
-/* Karta produktu A4 (1 strona) — Schedpol dla projektantów Leroy Merlin.
-   Dane: ../assets/data.js + lm.js (gama, EAN z eksportu LM) + rysunki.js (rysunki techniczne).
+/* Karta produktu A4 (1 strona) — Schedpol dla projektantów sieci (nazwa, klucz produktu, kolory: ../assets/siec.js).
+   Dane: ../assets/data.js + dane sieci (gama, EAN) + rysunki.js (rysunki techniczne).
    Logika nazw i wariantów jak w a-biblioteka/a.js. */
 (function () {
   'use strict';
   const SP = window.SP;
   const DATA_DATE = '11.2026';
-  const TITLE = {
-    'Nośnik': 'Nośnik uniwersalny do wanien',
-    'Obudowa uniwersalna': 'Obudowa uniwersalna do wanien',
-    'Maskownica Balans/Integral': 'Maskownica do brodzików Balans / Integral',
-    'Najazd': 'Najazd do brodzików',
-    'Nogi Ipsilon': 'Nogi do brodzików Ipsilon'
-  };
-  const EXTRA_SCENES = { 'Balans': ['balans-bs-b'] };
-  const SKIP_SCENES = { 'balans-zoom-ws': 1, 'balans-zoom-bs': 1, 'balans-cut': 1, 'wc-przed': 1 };   // zbliżenia/„przed” to nie aranżacje
-  const SCENE_COL = { 'najazd-a': '', 'najazd-b': '' };
-  /* kadr aranżacji na produkt: [ogniskowa X %, ogniskowa Y %, przybliżenie] — ustawione ręcznie dla każdej sceny */
-  const FOCUS = {
-    'balans-ws-a': [27, 84, 2.1], 'balans-bs-a': [27, 84, 2.1], 'balans-cas': [22, 96, 2.0], 'balans-gs': [22, 96, 2.0],
-    'balans-ws-b': [22, 96, 2.0], 'balans-bs-b': [22, 96, 2.0],
-    'ipsilon-sw': [36, 74, 1.5], 'ipsilon-bs': [36, 74, 1.5], 'frigo-sw': [38, 82, 1.8], 'frigo-bs': [30, 80, 1.8],
-    'integral-bs': [62, 74, 1.6], 'integral-ws': [72, 80, 1.6], 'consist': [52, 78, 1.7], 'consist-rect': [60, 78, 1.6],
-    'tebe': [48, 82, 1.8], 'corrina': [34, 80, 1.4], 'comfo': [42, 46, 1.5], 'grawello': [30, 80, 1.6], 'dante': [42, 76, 1.6],
-    'gobaby': [55, 78, 1.6], 'dafne': [46, 80, 1.6], 'torres-w': [40, 56, 1.25], 'torres-b': [40, 56, 1.25],
-    'odplyw-scena': [62, 88, 2.4], 'odplyw-detal': [58, 86, 2.0], 'odplyw-black': [70, 80, 1.9], 'odplyw-prime': [72, 82, 2.2],
-    'wc-po': [28, 62, 1.35], 'nosnik': [50, 72, 1.3], 'obudowa-led': [50, 72, 1.3], 'obudowa-pol': [50, 72, 1.3],
-    'najazd-a': [50, 55, 1], 'najazd-b': [50, 55, 1],
-    'unity-aranzacja-steel': [44, 72, 1.7], 'unity-aranzacja-black': [44, 72, 1.7], 'unity-aranzacja-gold': [44, 72, 1.7], 'unity-aranzacja-copper': [44, 72, 1.7], 'unity-aranzacja-graphite': [44, 72, 1.7]
-  };
+  /* ustawienia sieci (assets/siec.js): teksty, gama, reguły asortymentu; KK = część dla karty PDF (01.12.2026) */
+  const SIEC = window.SIEC, T = SIEC.teksty, KK = SIEC.karta, R = SIEC.reguly || {};
+  const EXTRA_SCENES = KK.scenyDodatkowe || {};
+  const SKIP_SCENES = KK.scenyPomijane || {};   // zbliżenia/„przed” to nie aranżacje
+  const SCENE_COL = KK.scenyKolor || {};
+  /* kadr aranżacji na produkt: [ogniskowa X %, ogniskowa Y %, przybliżenie] — ustawione ręcznie dla każdej sceny (siec.js → karta.kadry) */
+  const FOCUS = KK.kadry || {};
   /* gwarancja wg karty Stabilsafe v15.25 (kanał DIY); znaki: oryginały z etykiet Sensea i z przeglądu oferty Schedpol */
   const GW_TAIL = 'Warunek: montaż zgodnie z instrukcją, przez osobę o odpowiednich kwalifikacjach. Zakres i terytorium — karta gwarancyjna Stabilsafe v15.25. Gwarancja nie ogranicza ustawowych praw kupującego.';
   function gwFor(p) {
     const sensea = p.brand === 'Sensea';
     if (p.tn === 'Stabilsafe') return { badge: sensea ? 'gw-sensea-10' : 'gw-10', lines: ['10 lat — wytrzymałość na nacisk wg PN-EN 14527', '5 lat — stałość barwy'] };
     if (p.tn === 'Standard Plus') return { badge: sensea ? 'gw-sensea-7' : 'gw-7', lines: ['7 lat — stałość barwy'] };
-    if (p.fam === 'Nośnik') return { badge: 'gw-31', lines: ['31 lat — trwałość materiału nośnika EPS'] };
-    if (p.fam === 'Harmony') return { badge: '', lines: ['5 lat — wg PN-EN 1253-1'] };
-    return { badge: '', lines: [] };
+    const g = R.gwarancja && R.gwarancja(p);           // serie spoza Stabilsafe / Standard Plus (siec.js)
+    return g || { badge: '', lines: [] };
   }
 
   function esc(s) {
@@ -55,9 +38,8 @@
     return p.c || p.shape || lcFirst(typeShort(p));
   }
   function titleOf(p) {
-    if (p.fam === 'Panele do brodzików') return 'Panel do brodzika ' + p.s.replace(/^Panel\s+/, '');
-    if (p.fam === 'Obudowa uniwersalna') return 'Obudowa podpłytkowa do wanien ' + (p.shape === 'półokrągły' ? 'półokrągłych' : 'prostokątnych');
-    if (TITLE[p.fam]) return TITLE[p.fam];
+    const t = R.tytul && R.tytul(p);                   // reguła sieci (siec.js)
+    if (t) return t;
     return typeShort(p) + ' ' + p.brand + ' ' + p.s;
   }
   function sceneCol(key) {
@@ -84,10 +66,7 @@
     const ph = ((SP.extra && SP.extra[p.ref]) || []).filter(function (x) { return x.kind === 'photo' && SP.img[x.k]; })[0];
     if (ph && !(s.scenes || []).length) return { k: ph.k, cap: 'Wizualizacja poglądowa' };
     let all = (s.scenes || []).concat(EXTRA_SCENES[p.fam] || []).filter(function (k) { return SP.img[k] && !SKIP_SCENES[k]; });
-    if (p.fam === 'Obudowa uniwersalna') {               // aranżacja tej wersji obudowy (kształt + podcięcie)
-      const ob = (p.shape === 'półokrągły' ? 'pol' : 'pr') + (/LED/.test(p.ver || '') ? '-led' : '');
-      all = all.filter(function (k) { return k === { 'pr-led': 'obudowa-led', 'pol-led': 'obudowa-pol', 'pr': 'obudowa-pr', 'pol': 'obudowa-pol-bez' }[ob]; });
-    }
+    if (R.scenyFiltr) all = R.scenyFiltr(p, all);       // reguła sieci (siec.js): aranżacja tej wersji produktu
     let own = all.filter(function (k) { const sc = sceneCol(k); return sc === '' || sc === pc; });
     own.sort(function (a, b) { return (sceneCol(b) === pc ? 1 : 0) - (sceneCol(a) === pc ? 1 : 0); });
     if (own.length) return { k: own[0], cap: 'Wizualizacja poglądowa' };
@@ -95,12 +74,7 @@
     return null;
   }
   function zestawFor(p) {
-    const r = [];
-    if (p.fam === 'Balans' || p.fam === 'Integral') r.push({ fam: 'Maskownica Balans/Integral', why: 'Maskownica odpływu' });
-    if (['Grawello', 'Dante', 'Go Baby', 'Dafne'].indexOf(p.fam) !== -1) r.push({ fam: 'Panele do brodzików', why: 'Panel do brodzika', q: p.fam });
-    if (p.fam === 'Ipsilon') r.push({ fam: 'Nogi Ipsilon', why: 'Zestaw nóg' });
-    if (p.fam === 'Torres') { r.push({ fam: 'Nośnik', why: 'Podparcie wanny' }); r.push({ fam: 'Obudowa uniwersalna', why: 'Zabudowa wanny' }); }
-    if (['Balans', 'Frigo', 'Integral'].indexOf(p.fam) !== -1) r.push({ fam: 'Wall Comfort', why: 'Strefa prysznica' });
+    const r = R.zestaw ? R.zestaw(p) : [];            // reguła sieci (siec.js)
     return r.filter(function (x) { return SP.serie(x.fam); }).map(function (z) {
       const list = SP.products.filter(function (x) { return x.fam === z.fam && (!z.q || norm(x.s).indexOf(norm(z.q)) !== -1); });
       return { why: z.why, name: z.q && list[0] ? list[0].s : z.fam, refs: list.map(function (x) { return x.ref; }) };
@@ -136,11 +110,11 @@
     if (SP.dims(p)) vbits.push('<span class="num">' + esc(variant(p)) + '</span>');
     if (p.c) vbits.push('<span>' + dot(p.hx) + esc(p.c) + '</span>');
 
-    document.title = 'Karta produktu LM ' + p.ref + ' — ' + titleOf(p);
+    document.title = KK.tytul + ' ' + p.ref + ' — ' + titleOf(p);
     document.getElementById('sheet').innerHTML = `
       <header class="hd">
         ${sensea ? '<img class="logo logo-sensea" src="../assets/znaki/sensea.png" alt="Sensea">' : '<img class="logo" src="../assets/logo.svg" alt="Schedpol">'}
-        <div class="hd-r"><b>Karta produktu</b><span>dla projektantów Leroy Merlin · stan danych ${DATA_DATE}</span></div>
+        <div class="hd-r"><b>Karta produktu</b><span>${esc(KK.naglowek)} · stan danych ${DATA_DATE}</span></div>
       </header>
 
       <section class="ttl">
@@ -151,13 +125,13 @@
 
       <section class="main">
         <figure class="pack">${img(p.im, titleOf(p))}
-          ${p.g ? '<span class="pk-gama">Gama LM <b>' + esc(p.g) + '</b></span>' : ''}
+          ${p.g ? '<span class="pk-gama">' + esc(SIEC.gama.etykieta) + ' <b>' + esc(p.g) + '</b></span>' : ''}
         </figure>
         <div class="side">
           <div class="refbox">
-            <span class="rb-k">Nr ref. Leroy Merlin</span>
+            <span class="rb-k">${esc(KK.klucz)}</span>
             <b class="rb-n">${esc(p.ref)}</b>
-            <span class="rb-g">Gama LM: ${p.g ? esc(p.g) : 'brak w eksporcie LM'}</span>
+            <span class="rb-g">${esc(SIEC.gama.etykieta)}: ${p.g ? esc(p.g) : esc(SIEC.gama.brak)}</span>
           </div>
           <dl class="params">${params.map(function (a) { return '<div><dt>' + a[0] + '</dt><dd>' + a[1] + '</dd></div>'; }).join('')}</dl>
         </div>
@@ -204,7 +178,7 @@
           <b>Kartę przygotował: SCHEDPOL Sp. z o.o.</b>
           <span>${esc((SP.contacts && SP.contacts.company || '').replace(/^SCHEDPOL Sp\. z o\.o\.,\s*/, ''))} · www.schedpol.pl</span>
         </div>
-        <p>Karta ma charakter informacyjny i nie stanowi oferty w rozumieniu Kodeksu cywilnego. Cena i dostępność: w systemie sklepu Leroy Merlin.
+        <p>Karta ma charakter informacyjny i nie stanowi oferty w rozumieniu Kodeksu cywilnego. ${esc(T.cenaDostepnosc)}
           Zdjęcia aranżacyjne są wizualizacjami poglądowymi; kolor na wydruku może odbiegać od rzeczywistego.</p>
       </footer>`;
   }
@@ -215,8 +189,8 @@
     /* 26.11: „Wróć do produktu” — karta otwiera się w tym samym oknie (także na tablecie, w trybie pełnoekranowym) */
     const back = (/github\.io$/.test(location.hostname) ? '../podstrony.html' : '../v2/podstrony.html') + '#/produkt?ref=' + encodeURIComponent(p.ref);
     b.innerHTML = '<a class="btn btn-ghost btn-back" href="' + back + '" id="kBack">← Wróć do produktu</a>' +
-      '<span>Karta produktu · LM <b>' + esc(p.ref) + '</b></span>' +
-      '<a class="btn" href="../assets/karty/Karta-produktu_LM' + esc(p.ref) + '.pdf" download>Pobierz PDF</a>' +
+      '<span>Karta produktu · ' + esc(T.kluczChip) + ' <b>' + esc(p.ref) + '</b></span>' +
+      '<a class="btn" href="../assets/karty/' + esc(SIEC.pliki.kartaPrefiks) + esc(p.ref) + '.pdf" download>Pobierz PDF</a>' +
       '<button class="btn btn-ghost" type="button" onclick="window.print()">Drukuj</button>';
     const k = document.getElementById('kBack');                 // wejście z portalu: wróć tam, skąd przyszedł (ta sama wersja językowa, ta sama pozycja)
     k.addEventListener('click', function (e) {

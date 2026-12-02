@@ -18,13 +18,17 @@
   }
 
   /* ---------- stałe ---------- */
-  const DEFAULT_REF = '89189409';
-  const CAD = { name: 'Schedpol & Sensea', date: '04.2026', mb: 55.2 };
+  /* ustawienia sieci (assets/siec.js): nazwa, klucz produktu, teksty, kolory, asortyment — silnik nie zawiera danych sieci (01.12.2026) */
+  const SIEC = window.SIEC;
+  if (!SIEC) { app.innerHTML = '<p class="noscript">Brak ustawień sieci (assets/siec.js).</p>'; return; }
+  const T = SIEC.teksty, KAT = SIEC.katalog, R = SIEC.reguly || {};
+  const DEFAULT_REF = KAT.domyslnyRef;
+  const CAD = KAT.cadDecor;
   /* baza producenta w katalogu CAD Projekt K&A (sprawdzone 25.11.2026: „SCHEDPOL & SCHEDLINE”, kwiecień 2026, 55.2 MB, bez logowania) */
   const CAD_URL = 'https://www.cadprojekt.com.pl/category/baza-modele3d/';
   const CAD_DOC = 'https://cadprojekt.com.pl/instrukcje-cad-decor-pro/';
   const VERIFIED = '11.2026';
-  const HINTS = ['89189406', 'Balans 80×100', 'czarny kamień', 'odpływ 80'];
+  const HINTS = KAT.podpowiedzi;
   const FT = [
     { k: 'packshot', l: 'Packshoty' }, { k: 'aranżacja', l: 'Aranżacje' }, { k: 'rysunek', l: 'Rysunki' },
     { k: 'infografika', l: 'Infografiki' }, { k: 'opis', l: 'Opisy' }, { k: 'instrukcja', l: 'Instrukcje' },
@@ -36,24 +40,10 @@
     if (!s.files.karta) { s.files.karta = s.n; s.mb = (s.mb || 0) + s.n * 0.2; }
   });
   const FT_MAIN = ['packshot', 'aranżacja', 'rysunek', 'infografika', 'opis'];
-  const CAT_REP = {
-    'brodzik': 'p-balans-ws', 'wanna': 'p-torres-w', 'odpływ liniowy': 'p-harmony', 'panel ścienny': 'p-wall6-sw',
-    'nośnik': 'p-nosnik-wanna', 'obudowa': 'p-obudowa', 'akcesoria': 'p-maskownica-zlota'
-  };
-  /* Start → Kategorie: przykładowe aranżacje produktów zamiast packshotów */
-  const CAT_SCENE = {
-    'brodzik': ['balans-ws-a', 30, 80], 'wanna': ['torres-w', 40, 55], 'odpływ liniowy': ['odplyw-detal', 60, 80],
-    'panel ścienny': ['wc-po', 25, 55], 'nośnik': ['nosnik', 50, 70], 'obudowa': ['obudowa-led', 50, 70], 'akcesoria': ['balans-zoom-bs', 50, 50]
-  };
-  const TITLE = {
-    'Nośnik': 'Nośnik uniwersalny do wanien',
-    'Obudowa uniwersalna': 'Obudowa uniwersalna do wanien',
-    'Maskownica Balans/Integral': 'Maskownica do brodzików Balans / Integral',
-    'Najazd': 'Najazd do brodzików',
-    'Nogi Ipsilon': 'Nogi do brodzików Ipsilon'
-  };
+  const CAT_REP = KAT.kategorieMiniatury;   // miniatura kategorii w podpowiedziach wyszukiwarki
 
   /* ---------- pomocnicze ---------- */
+  function fmt(t, o) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }   // teksty sieci z {wstawkami}
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) {
@@ -112,14 +102,13 @@
     return p.c || p.shape || lcFirst(typeShort(p));
   }
   function titleOf(p) {
-    if (p.fam === 'Panele do brodzików') return 'Panel do brodzika ' + p.s.replace(/^Panel\s+/, '');
-    if (p.fam === 'Obudowa uniwersalna') return 'Obudowa podpłytkowa do wanien ' + (p.shape === 'półokrągły' ? 'półokrągłych' : 'prostokątnych');
-    if (TITLE[p.fam]) return TITLE[p.fam];
+    const t = R.tytul && R.tytul(p);                   // reguła sieci (siec.js): nazwy serii nietypowych
+    if (t) return t;
     return typeShort(p) + ' ' + p.brand + ' ' + p.s;
   }
   function kickerHTML(p) {
     const t = typeShort(p);
-    if (p.fam === 'Panele do brodzików') return esc(p.s);
+    if (R.nadtytulSeria && R.nadtytulSeria(p)) return esc(p.s);
     if (norm(t).split(' ')[0] === norm(p.s).split(' ')[0]) return esc(p.s.length >= t.length ? p.s : t);
     return esc(p.s) + ' <span>· ' + esc(lcFirst(t)) + '</span>';
   }
@@ -135,10 +124,10 @@
     return p.brand + '_' + ser + (dim ? '_' + dim : '') + ver;
   }
   /* karta produktu PDF: prawdziwe pliki z _narzedzia/7_karty_pdf.py (szablon ../karta/index.html) */
-  const KARTY_V = '20261126i';   // wersja kart PDF — po każdym przegenerowaniu zmień, żeby przeglądarki nie podawały starych plików z pamięci podręcznej
+  const KARTY_V = SIEC.pliki.wersjaKart;   // wersja kart PDF — po każdym przegenerowaniu zmień, żeby przeglądarki nie podawały starych plików z pamięci podręcznej
   /* 26.11: prefiks ścieżek — '../' dla stron w podfolderach (v2/, en/, ro/, a-biblioteka/), '' dla wersji PL w katalogu głównym (window.SP_UP) */
   const UP = window.SP_UP != null ? window.SP_UP : '../';
-  function kartaPdf(p) { return UP + 'assets/karty/Karta-produktu_LM' + p.ref + '.pdf?v=' + KARTY_V; }
+  function kartaPdf(p) { return UP + 'assets/karty/' + SIEC.pliki.kartaPrefiks + p.ref + '.pdf?v=' + KARTY_V; }
   function kartaView(p) { return UP + 'karta/index.html?ref=' + encodeURIComponent(p.ref); }
   /* karty gwarancyjne i instrukcje montażu przypisane do indeksu (assets/dokumenty.js) */
   const DOC_BASE = UP + 'assets/dokumenty/';
@@ -147,7 +136,7 @@
   }
   /* modele 3D (assets/modele3d.js) i podgląd w przeglądarce (<model-viewer>, ładowany przy pierwszym użyciu) */
   const CAD_BASE = UP + 'assets/cad/';
-  const CAD_Q = '?v=20261125c';   // wersja modeli 3D — zmień po przebudowie brył (pamięć podręczna przeglądarek)
+  const CAD_Q = '?v=' + SIEC.pliki.wersjaCad;   // wersja modeli 3D — zmień po przebudowie brył (pamięć podręczna przeglądarek)
   function cadFor(p) { return SP.cad && SP.cad[p.ref]; }
   function glbFor(p) { const c = cadFor(p); const g = c && c.files.filter(function (x) { return x.ext === 'GLB'; })[0]; return g ? CAD_BASE + g.f + CAD_Q : ''; }
   let mvLoading = null;
@@ -210,7 +199,7 @@
   function filesFor(p) {
     const f = [], base = fileBase(p);
     const add = function (o) { o.mb = kbOf(o.href) / 1024 || o.mb || 0; f.push(o); };
-    add({ ext: 'PDF', name: 'Karta-produktu_LM' + p.ref + '.pdf', desc: 'Karta produktu PDF, A4 — parametry, nr ref., EAN, rysunek techniczny, gwarancja', href: kartaPdf(p), view: kartaView(p), karta: true, typ: 'karta' });
+    add({ ext: 'PDF', name: SIEC.pliki.kartaPrefiks + p.ref + '.pdf', desc: T.kartaPdfOpis, href: kartaPdf(p), view: kartaView(p), karta: true, typ: 'karta' });
     const cad = cadFor(p);
     if (cad) {                                      // prawdziwe modele: assets/cad (10_modele_3d.py)
       const glb = (cad.files.filter(function (x) { return x.ext === 'GLB'; })[0] || {}).f;
@@ -246,7 +235,8 @@
   function previewOf(p, f) {
     const s = serieOf(p), n = f.name || '';
     const rys = SP.rys && SP.rys[p.ref];
-    const rysSrc = rys ? SP.base + 'rys/' + rys.f : (p.fam === 'Balans' ? SP.src(p.shape === 'prostokątny' ? 'draw-balans-rect' : 'draw-balans-sq') : '');
+    const rz = R.rysunekZastepczy ? R.rysunekZastepczy(p) : '';
+    const rysSrc = rys ? SP.base + 'rys/' + rys.f : (rz ? SP.src(rz) : '');
     if (f.glb) return { t: '3d', src: f.glb, note: 'Podgląd 3D — przeciągnij, aby obrócić; kółko myszy przybliża' };
     if (f.karta) return { t: 'pdf', src: f.view };
     if (f.doc) return { t: 'pdf', src: f.href };
@@ -254,7 +244,8 @@
     if (/_aranzacja/.test(n)) { const k = (galleryFor(p).filter(function (x) { return x.kind === 'scene'; })[0] || {}).k; return k ? { t: 'img', src: SP.src(k), note: 'Wizualizacja poglądowa' } : { t: 'img', src: SP.src(p.im), tb: true }; }
     if (/_rysunek/.test(n)) return rysSrc ? { t: 'img', src: rysSrc, note: f.ext === 'DWG' ? 'Podgląd rysunku — plik DWG zawiera ten sam widok w wektorze' : 'Wymiary w mm' } : { t: 'img', src: SP.src(p.im), tb: true, note: 'Rysunek w przygotowaniu — podgląd produktu' };
     if (f.cad) return { t: 'img', src: SP.src(p.im), tb: true, note: 'Model 3D jest w bazie CAD Decor „' + CAD.name + '” — podgląd produktu' };
-    if (/_cechy/.test(n)) return p.fam === 'Balans' && SP.img['info-balans'] ? { t: 'img', src: SP.src('info-balans') } : { t: 'text', html: '<ol>' + (s.feats || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' };
+    const ik = R.infografikaCech ? R.infografikaCech(p) : '';
+    if (/_cechy/.test(n)) return ik && SP.img[ik] ? { t: 'img', src: SP.src(ik) } : { t: 'text', html: '<ol>' + (s.feats || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' };
     if (/_opis/.test(n)) return { t: 'text', html: '<p>' + esc(s.lead) + '</p>' + ((s.feats || []).length ? '<ul>' + s.feats.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') };
     return { t: 'img', src: SP.src(p.im), tb: true };
   }
@@ -278,7 +269,7 @@
     return '<div class="pds"><div class="pds-sizes" aria-label="Format wymiarowy">' +
       opts.map(function (x) {
         const on = x.ref === p.ref;
-        return '<a class="pds-o' + (on ? ' is-on' : '') + '" href="' + H('produkt', { ref: x.ref }) + '"' + (on ? ' aria-current="true"' : '') + ' title="LM ' + esc(x.ref) + '">' + esc(lab(x)) + '</a>';
+        return '<a class="pds-o' + (on ? ' is-on' : '') + '" href="' + H('produkt', { ref: x.ref }) + '"' + (on ? ' aria-current="true"' : '') + ' title="' + esc(T.kluczChip) + ' ' + esc(x.ref) + '">' + esc(lab(x)) + '</a>';
       }).join('') + '</div></div>';
   }
   function pfCols(p, all) {
@@ -348,15 +339,7 @@
     return ['JPG', 'PNG', 'PDF', 'DWG', '3D'].filter(function (e) { return out.indexOf(e) !== -1; });
   }
   function zestawFor(p) {
-    const r = [];
-    if (p.fam === 'Balans' || p.fam === 'Integral') r.push({ fam: 'Maskownica Balans/Integral', why: 'Maskownica odpływu' });
-    if (['Grawello', 'Dante', 'Go Baby', 'Dafne'].indexOf(p.fam) !== -1) r.push({ fam: 'Panele do brodzików', why: 'Panel do brodzika', q: p.fam });
-    if (p.fam === 'Ipsilon') r.push({ fam: 'Nogi Ipsilon', why: 'Zestaw nóg' });
-    if (p.fam === 'Torres') {
-      r.push({ fam: 'Nośnik', why: 'Podparcie wanny' });
-      r.push({ fam: 'Obudowa uniwersalna', why: 'Zabudowa wanny' });
-    }
-    if (['Balans', 'Frigo', 'Integral'].indexOf(p.fam) !== -1) r.push({ fam: 'Wall Comfort', why: 'Strefa prysznica' });
+    const r = R.zestaw ? R.zestaw(p) : [];            // reguła sieci (siec.js)
     return r.filter(function (x) { return SP.serie(x.fam); });
   }
 
@@ -373,10 +356,10 @@
   }
   function refChip(p, big) {
     return '<button type="button" class="ref' + (big ? ' ref-lg' : '') + '" data-act="copy-ref" data-ref="' + esc(p.ref) +
-      '" title="Kopiuj nr ref. LM" aria-label="Kopiuj nr ref. LM ' + esc(p.ref) + '"><span class="ref-k">LM</span><span class="ref-n">' +
+      '" title="' + esc(T.kluczKopiuj) + '" aria-label="' + esc(T.kluczKopiuj) + ' ' + esc(p.ref) + '"><span class="ref-k">' + esc(T.kluczChip) + '</span><span class="ref-n">' +
       esc(p.ref) + '</span>' + ic('copy', big ? 16 : 13) + '</button>';
   }
-  function refStatic(p) { return '<span class="ref"><span class="ref-k">LM</span><span class="ref-n">' + esc(p.ref) + '</span></span>'; }
+  function refStatic(p) { return '<span class="ref"><span class="ref-k">' + esc(T.kluczChip) + '</span><span class="ref-n">' + esc(p.ref) + '</span></span>'; }
   function extBadge(ext) { return '<span class="f-ext x-' + esc(String(ext).toLowerCase()) + '">' + esc(ext) + '</span>'; }
   function ftsHTML(p) {
     return '<span class="fts" aria-label="Typy plików">' + extList(p).map(function (e) {
@@ -385,9 +368,9 @@
   }
   /* flaga marki na zdjęciu w katalogu: oryginalne logo Sensea (z etykiety) lub Schedpol (logotyp korporacyjny 2016) */
   const BRAND_LOGO = { 'Sensea': UP + 'assets/znaki/sensea.png', 'Schedpol': UP + 'assets/znaki/schedpol.svg' };
-  /* gama LM z eksportu referencji (26.11.2026) — flaga na zdjęciu, jak logo marki */
+  /* gama sieci (siec.js → gama) — flaga na zdjęciu, jak logo marki */
   function gamaFlag(p, cls) {
-    return p.g ? '<span class="flag flag-gama' + (cls ? ' ' + cls : '') + '" title="Gama Leroy Merlin wg eksportu referencji z 26.11.2026">Gama <b>' + esc(p.g) + '</b></span>' : '';
+    return p.g ? '<span class="flag flag-gama' + (cls ? ' ' + cls : '') + '" title="' + esc(SIEC.gama.flaga) + '">Gama <b>' + esc(p.g) + '</b></span>' : '';
   }
   function brandFlag(p) {
     const src = BRAND_LOGO[p.brand];
@@ -506,7 +489,7 @@
   function itemStats(x) { return itemFiles(x).reduce(function (a, f) { return { n: a.n + 1, mb: a.mb + (f.mb || 0) }; }, { n: 0, mb: 0 }); }
   function zipSafe(s) { return String(s).replace(/[<>:"\/\\|?*]+/g, '-').replace(/\s+/g, ' ').trim(); }
   function itemDir(x, f) {
-    if (x.id.charAt(0) === 'p') return zipSafe('LM ' + x.id.slice(2) + ' ' + x.title);
+    if (x.id.charAt(0) === 'p') return zipSafe(T.kluczChip + ' ' + x.id.slice(2) + ' ' + x.title);
     const t = typOf(f.typ);
     return zipSafe(x.id.slice(2).split(':')[0]) + '/' + (t ? t.dir : 'Inne');
   }
@@ -535,7 +518,7 @@
     const all = filesFor(p).filter(function (f) { return f.href; });
     const fs = (files || all).filter(function (f) { return f && f.href; });
     if (!fs.length) { toast('Zaznacz co najmniej jeden plik', '', 'info'); return; }
-    const item = { id: 'p:' + ref, title: p.s + ' ' + variant(p), sub: 'LM ' + ref, im: p.im };
+    const item = { id: 'p:' + ref, title: p.s + ' ' + variant(p), sub: T.kluczChip + ' ' + ref, im: p.im };
     if (fs.length < all.length) item.names = fs.map(function (f) { return f.name; });
     tzAdd(item);
   }
@@ -594,7 +577,7 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
       toast('Paczka ZIP gotowa', zipName + ' · ' + mbLabel(blob.size / 1048576), 'download');
-      if (window.umami && window.umami.track) window.umami.track('pobranie', { plik: zipName, typ: 'zip', pliki: list.length });
+      if (window.umami && window.umami.track) window.umami.track('pobranie', Object.assign({ plik: zipName, typ: 'zip', pliki: list.length }, SIEC.statystyki && SIEC.statystyki.portal ? { portal: SIEC.statystyki.portal } : {}));
     }, function () {
       toast('Nie udało się przygotować paczki ZIP', 'sprawdź połączenie i spróbuj ponownie', 'info');
     }).then(function () {
@@ -613,7 +596,7 @@
   function tzItem(id) {
     const m = /^(p|s|t):([^:]+)(?::(.+))?$/.exec(id || '');
     if (!m) return null;
-    if (m[1] === 'p') { const p = SP.byRef(m[2]); return p ? { id: id, title: p.s + ' ' + variant(p), sub: 'LM ' + p.ref, im: p.im } : null; }
+    if (m[1] === 'p') { const p = SP.byRef(m[2]); return p ? { id: id, title: p.s + ' ' + variant(p), sub: T.kluczChip + ' ' + p.ref, im: p.im } : null; }
     const s = SP.serie(m[2]); if (!s) return null;
     if (m[1] === 's') return { id: id, title: 'Seria ' + s.fam + ' — wszystkie pliki', sub: indeksy(s.n), im: s.pack };
     const t = typOf(m[3]); return t ? { id: id, title: s.fam + ' — ' + t.l.toLowerCase(), sub: indeksy(s.n), im: s.pack } : null;
@@ -638,8 +621,8 @@
       const url = m[1] === 'p' ? base + '#/produkt?ref=' + m[2] : base + '#/katalog?seria=' + encodeURIComponent(m[2]);
       return '• ' + x.title + (x.sub ? ' (' + x.sub + ')' : '') + '\n  ' + url;
     });
-    const body = 'Dzień dobry,\n\nprzesyłam linki do plików produktów Schedpol w ofercie Leroy Merlin (karty produktów, modele 3D, rysunki, instrukcje):\n\n' + lines.join('\n') + '\n\nPliki są dostępne bez logowania.';
-    location.href = 'mailto:?subject=' + encodeURIComponent('Pliki produktów Schedpol — Leroy Merlin') + '&body=' + encodeURIComponent(body);
+    const body = 'Dzień dobry,\n\nprzesyłam linki do plików produktów Schedpol ' + T.mailOferta + ' (karty produktów, modele 3D, rysunki, instrukcje):\n\n' + lines.join('\n') + '\n\nPliki są dostępne bez logowania.';
+    location.href = 'mailto:?subject=' + encodeURIComponent(T.mailTemat) + '&body=' + encodeURIComponent(body);
   }
   function tzListHTML() {
     if (!teczka.length) {
@@ -715,7 +698,7 @@
     const res = SP.search(q), nq = norm(q);
     const fams = SP.series.filter(function (s) { return norm(s.fam).indexOf(nq) !== -1; }).slice(0, 3);
     if (!res.length && !fams.length) {
-      return '<div class="sg-empty"><b>Brak wyników dla „' + esc(q) + '”</b>Numer ref. LM ma 8 cyfr. Możesz też wpisać serię i wymiar, np. Balans 80×100.</div>';
+      return '<div class="sg-empty"><b>Brak wyników dla „' + esc(q) + '”</b>' + esc(T.szukajBrak) + '</div>';
     }
     let h = '';
     if (res.length) h += '<div class="sg-h">Produkty</div>' + res.slice(0, 6).map(sgProduct).join('');
@@ -758,7 +741,7 @@
   /* ==========================================================================
      Ekran: Start
      ========================================================================== */
-  let packFam = 'Balans';
+  let packFam = KAT.paczkaStart;
   let bigSearch = null;
 
   function packHTML(fam) {
@@ -781,16 +764,10 @@
   }
 
   /* Start → Nowości: kafle jak w Kategoriach [seria, obraz, x%, y%, podpis] */
-  const NEWS = [
-    ['Balans', 'balans-cas', 30, 75, 'Balans'], ['Harmony', 'odplyw-black', 55, 60], ['Consist', 'consist', 50, 60],
-    ['Tebe', 'tebe', 50, 60], ['Najazd', 'najazd-a', 50, 60, 'Najazd do brodzików']
-  ];
-  /* Start → współpraca z LM (dane od użytkownika, 19.11.2026) */
-  const COOP = [
-    { l: 'Kompletność dostaw w 2025 r.', v: '99,53%', i: 'box-check' },
-    { l: 'Średni czas realizacji zamówień w 2025 r.', v: '6,31', u: 'dnia', i: 'clock' },
-    { l: 'Dropshipping od 1 produktu · realizacja do 4 dni', v: '+45 zł', u: 'netto dopłaty', i: 'truck' }   // 26.11: bez minimum zakupowego
-  ];
+  const NEWS = KAT.nowosciV1;
+  /* Start → współpraca z siecią (warunki handlowe z siec.js; dropshipping także w bloku zamówienia na karcie produktu) */
+  const COOP = SIEC.wspolpraca || [];
+  const DZ = COOP.filter(function (c) { return c.i === 'truck'; })[0];
   /* doradca techniczny — dane ze schedpol.pl/kontakt (sprawdzone 19.11.2026) */
   const TECH = { n: 'Maciej Naskręt', role: 'Doradca techniczny — klient indywidualny i inwestycje', tel: '502 356 267', mail: 'doradcatechniczny@schedpol.pl' };
   const BOK_AREA = { '1': 'Polska zachodnia', '2': 'Polska wschodnia i północna', '3': 'Polska południowa' };
@@ -801,15 +778,7 @@
   }
 
   /* Start → Kategorie (wariant hybrydowy 20.11.2026): aranżacja albo kolaż + pasek informacji dla projektanta */
-  const CAT_V = {   // z = przybliżenie, f = punkt produktu [x, y] w kaflu (0–1), który trafia na środek kadru
-    'brodzik': { img: 'integral-ws', z: 1.5, f: [0.6, 0.8] },
-    'wanna': { img: 'torres-b', pos: '50% 62%' },
-    'odpływ liniowy': { img: 'odplyw-black', pos: '50% 100%', z: 1.8, f: [0.66, 0.7] },
-    'panel ścienny': { img: 'wc-po', z: 1.8, f: [0.36, 0.52] },
-    'nośnik': { img: 'nosnik', z: 1.6, f: [0.42, 0.66] },
-    'obudowa': { img: 'obudowa-pol', pos: '50% 68%' },
-    'akcesoria': { noCols: 1, col: [['p-maskownica-zlota', 'maskownica'], ['pk-packshot-panel-do-brodzika-dante-2500x25-08d42a', 'panel do brodzika'], ['p-nogi', 'nogi do brodzika'], ['p-najazd', 'najazd']] }
-  };
+  const CAT_V = KAT.kategorieKafle;   // z = przybliżenie, f = punkt produktu [x, y] w kaflu (0–1), który trafia na środek kadru
   const SHAPE_SVG = [
     [/kwadr/, 'kwadratowy', '<rect x="3" y="3" width="14" height="14"/>'],
     [/prostok/, 'prostokątny', '<rect x="1" y="5" width="18" height="10"/>'],
@@ -843,7 +812,7 @@
     const nFiles = SP.series.reduce(function (a, s) { return a + sumFiles(s); }, 0);
     const mb = SP.series.reduce(function (a, s) { return a + (s.mb || 0); }, 0);
     const tiles = [
-      { ic: 'grid', t: 'Katalog z filtrami', d: 'Szukaj po nr. ref. LM, serii, wymiarze, kolorze i kształcie — ' + total + ' indeksów Schedpol i Sensea.', href: H('katalog') },
+      { ic: 'grid', t: 'Katalog z filtrami', d: T.szybkieSzukaj + ' — ' + total + ' indeksów ' + SIEC.marki.join(' i ') + '.', href: H('katalog') },
       { ic: 'zip', t: 'Paczki plików serii', d: 'Packshoty, aranżacje, rysunki i karty produktów całej serii w jednym pliku ZIP.', href: H('pliki') },
       { ic: 'cube', t: 'Baza CAD Decor', d: 'Modele 3D „' + CAD.name + '” — aktualizacja ' + CAD.date + ', ' + mbLabel(CAD.mb) + '.', href: H('start', { sek: 'cad', keep: 1 }) },
       { ic: 'clipboard', t: 'Instrukcje i karty gwarancyjne', d: 'Instrukcja montażu i karta gwarancyjna Stabilsafe przypisane do indeksu — do pobrania w PDF.', href: H('pliki', { typ: 'dokumenty' }) }
@@ -854,12 +823,12 @@
       <section class="home-hero" aria-labelledby="heroT">
         <div class="wrap home-hero-in">
           <div class="home-copy">
-            <div class="hero-partner rv"><img class="lm-logo" src="${UP}assets/znaki/leroy-merlin.svg" alt="Leroy Merlin" width="79" height="48"><span>Strefa architekta i projektanta</span></div>
-            <h1 class="home-title rv" id="heroT" style="--d:60ms">Projektuj łazienki z produktami Schedpol i Sensea</h1>
-            <p class="hero-lead rv" style="--d:120ms">Karty produktów PDF, rysunki techniczne, packshoty, instrukcje montażu i modele 3D w bazie CAD Decor — dla ${total} indeksów z oferty Leroy Merlin.</p>
+            <div class="hero-partner rv"><img class="lm-logo" src="${UP}${SIEC.logo.plik}" alt="${esc(SIEC.nazwa)}" width="${SIEC.logo.szer}" height="${SIEC.logo.wys}"><span>Strefa architekta i projektanta</span></div>
+            <h1 class="home-title rv" id="heroT" style="--d:60ms">Projektuj łazienki z produktami ${esc(SIEC.marki.join(' i '))}</h1>
+            <p class="hero-lead rv" style="--d:120ms">Karty produktów PDF, rysunki techniczne, packshoty, instrukcje montażu i modele 3D w bazie CAD Decor — dla ${total} indeksów ${esc(T.zOferty)}.</p>
             <div class="bigsearch rv" id="bigBox" style="--d:180ms" role="search">
               ${ic('search', 22)}
-              <input id="bigSearch" type="search" placeholder="Nr ref. LM, EAN, seria, wymiar, kolor…" autocomplete="off" spellcheck="false" aria-label="Szukaj w bibliotece" aria-controls="bigList">
+              <input id="bigSearch" type="search" placeholder="${esc(T.szukajPole)}" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="Szukaj w bibliotece" aria-controls="bigList">
               <kbd>/</kbd>
               <button class="btn btn-primary" type="button" data-act="big-submit">Szukaj <span class="btn-ic">${ic('arrow-right', 16)}</span></button>
               <div class="sugg" id="bigList"></div>
@@ -869,7 +838,7 @@
             }).join('')}</div>
           </div>
           <div class="hcoop rv" style="--d:200ms" aria-labelledby="coopT">
-            <div class="hcoop-h"><span class="home-k">30 lat współpracy z Leroy Merlin</span><h2 id="coopT">Razem od 1997 roku</h2></div>
+            <div class="hcoop-h"><span class="home-k">${esc(T.wspolpracaNaglowek)}</span><h2 id="coopT">${esc(T.wspolpracaTytul)}</h2></div>
             <dl class="hcoop-l">${COOP.map(function (c) {
               return '<div class="hco' + (c.wide ? ' is-wide' : '') + '">' + (c.i ? '<span class="hco-ic" aria-hidden="true">' + ic(c.i, 24) + '</span>' : '') + '<dt>' + esc(c.l) + '</dt><dd><b>' + esc(c.v) + '</b>' + (c.u ? '<span>' + esc(c.u) + '</span>' : '') + '</dd></div>';
             }).join('')}</dl>
@@ -880,7 +849,7 @@
 
       <div class="wrap">
           <section class="home-block hnews-box" aria-labelledby="newsT">
-            <div class="home-h home-h-row"><div><span class="home-k">Nowości 2026</span><h2 id="newsT">Nowe serie w ofercie Leroy Merlin</h2></div>
+            <div class="home-h home-h-row"><div><span class="home-k">${esc(T.noweSerieNadtytul)}</span><h2 id="newsT">${esc(T.noweSerie)}</h2></div>
               <a class="link" href="${H('katalog')}">Cały katalog ${ic('arrow-right', 14)}</a></div>
             <div class="hnews">${NEWS.map(function (x, i) {
               const s = SP.serie(x[0]); if (!s) return '';
@@ -896,7 +865,7 @@
           </section>
 
       <section class="home-block" aria-labelledby="catT">
-        <div class="home-h home-h-row"><div><span class="home-k">Oferta w Leroy Merlin</span><h2 id="catT">Kategorie</h2></div>
+        <div class="home-h home-h-row"><div><span class="home-k">${esc(T.ofertaW)}</span><h2 id="catT">Kategorie</h2></div>
           <a class="link" href="${H('katalog')}">Cały katalog ${ic('arrow-right', 14)}</a></div>
         <div class="hcats hcats-v2">${SP.cats.map(function (c, i) { return catTile(c, i); }).join('')}</div>
       </section>
@@ -912,7 +881,7 @@
         <ol class="steps">
           <li>Pobierz bazę „${esc(CAD.name)}” — stąd albo przez aktualizator baz w programie.</li>
           <li>Zainstaluj bazę w CAD Decor lub CAD Decor PRO.</li>
-          <li>Wstaw model do projektu i potwierdź nr ref. LM na karcie produktu w portalu.</li>
+          <li>${esc(T.cadKrok)}</li>
         </ol>
         <div class="cad-foot">
           <a class="btn btn-dark" href="${CAD_URL}" target="_blank" rel="noopener">${ic('download', 16)} Pobierz bazę</a>
@@ -1001,24 +970,24 @@
     }).sort(function (a, b) { return a.s - b.s; });
   })();
   /* 01.12: wysokość produktu (pole h, cm; „5/3” = dwie wysokości, np. przód/tył) — rosnąco */
-  const H_MERGE = { '5/3': '5' };   // 01.12 (decyzja użytkownika): „5/3 cm” w filtrze razem z „5 cm”
+  const H_MERGE = KAT.wysokoscScal || {};   // scalanie wartości wysokości w filtrze (siec.js → katalog.wysokoscScal)
   function hKey(p) { if (p.h == null || p.h === '') return ''; const k = String(p.h); return H_MERGE[k] || k; }
   const HEIGHTS = (function () {
     const m = {};
     SP.products.forEach(function (p) { if (p.h != null && p.h !== '') { const k = hKey(p); m[k] = m[k] || { v: k, l: k.replace(/\./g, ',') + ' cm', n: 0 }; m[k].n++; } });
     return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return parseFloat(a.v) - parseFloat(b.v) || a.v.localeCompare(b.v); });
   })();
-  const GAMY = ['A', 'B', 'C', 'L', 'M', 'X'].concat(SP.products.some(function (p) { return !p.g; }) ? ['brak'] : []);   // wg eksportu LM z 26.11.2026; „nie podano” tylko, gdy jakiś indeks nie ma gamy
+  const GAMY = SIEC.gama.kody.concat(SP.products.some(function (p) { return !p.g; }) ? ['brak'] : []);   // kody gamy sieci (siec.js); „brak” tylko, gdy jakiś indeks nie ma gamy
   const FACETS = [
-    { id: 'brand', label: 'Marka', get: function (p) { return p.brand; }, opts: [{ v: 'Schedpol', l: 'Schedpol' }, { v: 'Sensea', l: 'Sensea' }] },
+    { id: 'brand', label: 'Marka', get: function (p) { return p.brand; }, opts: SIEC.marki.map(function (m) { return { v: m, l: m }; }) },
     { id: 'cat', label: 'Kategoria', get: function (p) { return p.cat; }, opts: SP.cats.map(function (c) { return { v: c.id, l: c.label }; }) },
     { id: 'fam', label: 'Seria', get: function (p) { return p.fam; }, opts: SP.series.map(function (s) { return { v: s.fam, l: s.fam, n: SP.products.filter(function (p) { return p.fam === s.fam; }).length }; }).sort(function (a, b) { return b.n - a.n || a.l.localeCompare(b.l, 'pl'); }), collapse: 8 },   // najwięcej produktów u góry
     { id: 'shape', label: 'Kształt', get: function (p) { return p.shape; }, opts: ['kwadratowy', 'prostokątny', 'półokrągły', 'pięciokątny'].map(function (v) { return { v: v, l: cap(v) }; }) },
     { id: 'size', label: 'Rozmiar (długość × szerokość)', get: function (p) { return sizeKey(p); }, opts: SIZES, collapse: 10, mono: true, hideZero: true },
     { id: 'height', label: 'Wysokość', get: hKey, opts: HEIGHTS, collapse: 8, mono: true, hideZero: true },
     { id: 'color', label: 'Kolor', get: function (p) { return p.c; }, opts: COLORS, collapse: 7 },
-    { id: 'gama', label: 'Gama LM', get: function (p) { return p.g || 'brak'; }, opts: GAMY.map(function (g) { return { v: g, l: g === 'brak' ? 'nie podano' : g, mono: g !== 'brak' }; }),
-      hint: 'Gama wg eksportu referencji LM z 26.11.2026.' }
+    { id: 'gama', label: SIEC.gama.etykieta, get: function (p) { return p.g || 'brak'; }, opts: GAMY.map(function (g) { return { v: g, l: g === 'brak' ? SIEC.gama.brakFiltr : g, mono: g !== 'brak' }; }),
+      hint: SIEC.gama.filtrOpis }
   ];
   function facetById(id) { return FACETS.filter(function (F) { return F.id === id; })[0]; }
   function optLabel(F, v) { const o = F.opts.filter(function (x) { return x.v === v; })[0]; return o ? o.l : v; }
@@ -1129,13 +1098,13 @@
   function resultsHTML(list) {
     if (!list.length) {
       return `<div class="empty"><div class="empty-ic">${ic('search', 24)}</div><h3>Brak produktów dla tych kryteriów</h3>
-        <p>Usuń część filtrów albo zmień frazę. Numer ref. LM ma 8 cyfr — wpisz go w całości, np. 89189406.</p>
+        <p>${esc(T.katalogBrak)}</p>
         <button class="btn btn-dark" type="button" data-act="clear-filters">Wyczyść filtry</button></div>`;
     }
     const part = list.slice(0, C.limit);
     let h;
     if (C.view === 'table') {
-      h = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ref LM</th><th>Seria</th><th>Kształt</th><th>Wymiar</th><th>Kolor</th><th>Gama</th><th>Pliki</th><th><span class="sr">Akcje</span></th></tr></thead><tbody>' +
+      h = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(T.kluczTabela) + '</th><th>Seria</th><th>Kształt</th><th>Wymiar</th><th>Kolor</th><th>' + esc(T.tabelaGama) + '</th><th>Pliki</th><th><span class="sr">Akcje</span></th></tr></thead><tbody>' +
         part.map(rowHTML).join('') + '</tbody></table></div>';
     } else {
       h = '<div class="grid">' + part.map(cardHTML).join('') + '</div>';
@@ -1165,12 +1134,12 @@
     <div class="wrap">
       <header class="page-head">
         <div>
-          <span class="eyebrow">Katalog · oferta w Leroy Merlin</span>
+          <span class="eyebrow">${esc(T.katalogNadtytul)}</span>
           <h1 class="page-title" style="margin-top:18px">Katalog produktów</h1>
-          <p class="page-sub">${SP.products.length} produktów w ${SP.series.length} seriach. Każda pozycja ma numer ref. LM, wymiary i komplet plików do projektu. Gama wg eksportu referencji LM z 26.11.2026.</p>
+          <p class="page-sub">${esc(fmt(T.katalogOpis, { produkty: SP.products.length, serie: SP.series.length }))}</p>
         </div>
         <label class="cat-search">${ic('search', 18)}<span class="sr">Filtruj katalog</span>
-          <input id="catQ" type="search" placeholder="Filtruj: nr ref., EAN, seria, wymiar, kolor…" value="${esc(C.q)}" autocomplete="off" spellcheck="false"><kbd>/</kbd>
+          <input id="catQ" type="search" placeholder="${esc(T.filtrPole)}" value="${esc(C.q)}" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false"><kbd>/</kbd>
         </label>
       </header>
       <div class="cat-layout">
@@ -1209,8 +1178,8 @@
      ========================================================================== */
   let PD = { p: null, files: [], gal: [] };
 
-  const EXTRA_SCENES = { 'Balans': ['balans-bs-b', 'balans-zoom-bs'] };
-  const SCENE_COL = { 'balans-cut': 'w', 'balans-zoom-ws': 'w', 'balans-zoom-bs': 'b', 'najazd-a': '', 'najazd-b': '' };
+  const EXTRA_SCENES = KAT.scenyDodatkowe || {};   // aranżacje dopisywane do serii (siec.js)
+  const SCENE_COL = KAT.scenyKolor || {};          // kolor wariantu na aranżacji, gdy nie wynika z nazwy pliku
   function sceneCol(key) {
     if (Object.prototype.hasOwnProperty.call(SCENE_COL, key)) return SCENE_COL[key];
     if (/-ws|-sw/.test(key)) return 'w';
@@ -1237,21 +1206,16 @@
       const rk = 'rys:' + rys.f;
       SP.img[rk] = SP.img[rk] || { f: 'rys/' + rys.f, w: rys.w, h: rys.h, tb: false };
       docs.push({ k: rk, kind: 'doc', cap: 'Rysunek techniczny · wymiary w mm' });
-    } else if (p.fam === 'Balans') {
-      docs.push({ k: p.shape === 'prostokątny' ? 'draw-balans-rect' : 'draw-balans-sq', kind: 'doc', cap: 'Rysunek techniczny · wymiary w mm' });
+    } else {
+      const rz = R.rysunekZastepczy ? R.rysunekZastepczy(p) : '';   // reguła sieci (siec.js)
+      if (rz) docs.push({ k: rz, kind: 'doc', cap: 'Rysunek techniczny · wymiary w mm' });
     }
-    /* przekrój z paczki e-commerce — bez podpisów (oryginał: „Antibac”, „ochrona przed pleśnią” — twierdzenia biobójcze, EmpCo/BPR) */
-    if (p.fam === 'Balans' && /biały/.test(p.c || '')) docs.push({ k: 'balans-przekroj', kind: 'doc', cap: 'Przekrój — budowa warstwowa brodzika · wizualizacja poglądowa' });
-    if (p.fam === 'Balans') docs.push({ k: 'info-balans', kind: 'doc', cap: 'Infografika · cechy serii' });
-    /* info-frigo / info-ipsilon celowo pominięte: grafiki zawierają „Ponad 45 lat doświadczenia” i goły badge gwarancji — do korekty przed publikacją */
+    if (R.galeriaDokumenty) docs.push.apply(docs, R.galeriaDokumenty(p));   // przekroje, infografiki serii (siec.js)
     const exPack = ex.filter(function (x) { return x.kind === 'pack'; }).map(function (x) { return { k: x.k, kind: 'pack', cap: x.cap }; });
     const exPhoto = ex.filter(function (x) { return x.kind !== 'pack'; }).map(function (x) { return { k: x.k, kind: 'scene', cap: x.cap }; });
-    const dup = ex.length ? { 'balans-zoom-ws': 1, 'balans-zoom-bs': 1, 'balans-cut': 1 } : {};
+    const dup = ex.length ? (KAT.scenyZastepowane || {}) : {};   // ujęcia zbędne, gdy są zdjęcia dodatkowe indeksu
     let all = (s.scenes || []).concat(EXTRA_SCENES[p.fam] || []).filter(function (k) { return SP.img[k] && !dup[k]; });
-    if (p.fam === 'Obudowa uniwersalna') {               // aranżacja tej wersji (kształt + podcięcie), nie pozostałych
-      const ob = (p.shape === 'półokrągły' ? 'pol' : 'pr') + (/LED/.test(p.ver || '') ? '-led' : '');
-      all = all.filter(function (k) { return k === { 'pr-led': 'obudowa-led', 'pol-led': 'obudowa-pol', 'pr': 'obudowa-pr', 'pol': 'obudowa-pol-bez' }[ob]; });
-    }
+    if (R.scenyFiltr) all = R.scenyFiltr(p, all);       // reguła sieci (siec.js): aranżacje tylko tej wersji produktu
     let own = all.filter(function (k) { const sc = sceneCol(k); return sc === '' || sc === pc; });
     own.sort(function (a, b) { return (sceneCol(b) === pc ? 1 : 0) - (sceneCol(a) === pc ? 1 : 0); });
     let cap = 'Wizualizacja poglądowa';
@@ -1293,9 +1257,8 @@
     const sensea = p.brand === 'Sensea';
     if (p.tn === 'Stabilsafe') return { badge: sensea ? 'gw-sensea-10' : 'gw-10', lines: ['10 lat — wytrzymałość na nacisk wg PN-EN 14527', '5 lat — stałość barwy'] };
     if (p.tn === 'Standard Plus') return { badge: sensea ? 'gw-sensea-7' : 'gw-7', lines: ['7 lat — stałość barwy'] };
-    if (p.fam === 'Nośnik') return { badge: 'gw-31', lines: ['31 lat — trwałość materiału nośnika EPS'] };
-    if (p.fam === 'Harmony') return { badge: '', lines: ['5 lat — wg PN-EN 1253-1'] };
-    return { badge: '', lines: [] };
+    const g = R.gwarancja && R.gwarancja(p);           // serie spoza Stabilsafe / Standard Plus (siec.js)
+    return g || { badge: '', lines: [] };
   }
   /* ten sam wymiar i kształt, inny kolor — w tej samej serii */
   /* „Harmony” i „Harmony Black” to ta sama seria w dwóch kolorach (nazwa koloru w nazwie serii) */
@@ -1325,7 +1288,7 @@
       return own(v) || (v.cats || []).indexOf(p.cat) !== -1;
     }).sort(function (a, b) { return own(b) - own(a); });
   }
-  /* film: YouTube Schedpol albo odtwarzacz Brightcove Leroy Merlin (v.bc = [konto, id filmu]) */
+  /* film: YouTube Schedpol albo odtwarzacz Brightcove sieci (v.bc = [konto, id filmu]) */
   function videoSrc(v) {
     return v.bc ? 'https://players.brightcove.net/' + v.bc[0] + '/default_default/index.html?videoId=' + v.bc[1] + '&autoplay=true'
       : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0';
@@ -1336,7 +1299,7 @@
       '<button type="button" class="yt-poster" data-act="yt" data-src="' + esc(videoSrc(v)) + '" aria-label="Odtwórz film: ' + esc(v.t) + '">' +
       '<img src="' + esc(poster) + '" alt="" loading="' + (lazy ? 'lazy' : 'eager') + '"><span class="yt-play">' + ic('play', 26) + '</span>' +
       (v.ai ? '<span class="yt-ai">Treść wygenerowana przez AI</span>' : '') + '</button></div>' +
-      '<figcaption><b>' + esc(v.t) + '</b><small>' + esc(v.kind || 'Film') + ' · ' + esc(v.bc ? 'film Leroy Merlin' : 'YouTube Schedpol') + '</small></figcaption></figure>';
+      '<figcaption><b>' + esc(v.t) + '</b><small>' + esc(v.kind || 'Film') + ' · ' + esc(v.bc ? T.filmSieci : 'YouTube Schedpol') + '</small></figcaption></figure>';
   }
   function renderProdukt(params) {
     const p = SP.byRef((params && params.ref) || DEFAULT_REF) || SP.byRef(DEFAULT_REF) || SP.products[0];
@@ -1350,11 +1313,11 @@
       ['Marka', esc(p.brand)],
       ['Seria', '<a class="link" style="font-size:inherit;color:inherit" href="' + H('katalog', { seria: p.fam }) + '">' + esc(p.s) + ' ' + ic('arrow-right', 13) + '</a>'],
       p.shape ? ['Kształt', esc(cap(p.shape))] : null,
-      SP.dims(p) ? ['Wymiar', '<span class="mono">' + esc(dimsTxt(p)) + '</span>' + (p.fam === 'Obudowa uniwersalna' ? ' <small>' + (p.shape === 'półokrągły' ? 'rozwinięcie panelu × wysokość' : 'front + bok × wysokość') + '</small>' : '')] : null,
+      SP.dims(p) ? ['Wymiar', '<span class="mono">' + esc(dimsTxt(p)) + '</span>' + (R.wymiarUwaga && R.wymiarUwaga(p) ? ' <small>' + R.wymiarUwaga(p) + '</small>' : '')] : null,
       p.ver ? ['Wersja', esc(cap(p.ver)) + ' <small>' + (/LED/.test(p.ver) ? 'wnęka przy posadzce — miejsce na stopy i taśmę LED' : 'panele do samej posadzki, bez wnęki') + '</small>'] : null,
       p.c ? ['Kolor', dot(p.hx, 'lg') + esc(cap(p.c)) + (p.ce || p.ral ? ' <small>' + esc([p.ce, p.ral].filter(Boolean).join(' · ')) + '</small>' : '')] : null,
       tech ? ['Technologia', esc(tech)] : null,
-      ['Gama LM', p.g ? '<span class="mono">' + esc(p.g) + '</span>' : '<small>brak w eksporcie LM</small>'],
+      [esc(SIEC.gama.etykieta), p.g ? '<span class="mono">' + esc(p.g) + '</span>' : '<small>' + esc(SIEC.gama.brak) + '</small>'],
       p.ean ? ['EAN', '<span class="mono">' + esc(p.ean) + '</span>'] : null,
       stone ? ['Antypoślizgowość', 'klasa A — DIN EN 16165:2023 (załącznik A)'] : null
     ].filter(Boolean);
@@ -1376,7 +1339,7 @@
         <a href="${H('katalog')}">Katalog</a>${ic('chevron-right', 14)}
         <a href="${H('katalog', { cat: p.cat })}">${esc(SP.catLabel(p.cat))}</a>${ic('chevron-right', 14)}
         <a href="${H('katalog', { seria: p.fam })}">${esc(p.fam)}</a>${ic('chevron-right', 14)}
-        <span class="mono" aria-current="page">LM ${esc(p.ref)}</span>
+        <span class="mono" aria-current="page">${esc(T.kluczChip)} ${esc(p.ref)}</span>
       </nav>
 
       <div class="pd-top">
@@ -1403,7 +1366,7 @@
                 <a href="mailto:${esc(b.mail)}">${ic('mail', 15)} ${esc(b.mail)}</a></div></div>`;
             }).join('')}</div>
             <dl class="pd-order-terms">
-              <div><dt>Dropshipping od 1 produktu · realizacja do 4 dni</dt><dd><b>${esc(COOP[2].v)}</b> ${esc(COOP[2].u)}</dd></div>
+              ${DZ ? '<div><dt>' + esc(DZ.l) + '</dt><dd><b>' + esc(DZ.v) + '</b> ' + esc(DZ.u) + '</dd></div>' : ''}
             </dl>
           </div>
         </section>
@@ -1412,10 +1375,10 @@
           <p class="kicker">${esc(SP.catLabel(p.cat))} · ${esc(p.brand)}${p.new ? ' · <span style="color:var(--brand)">Nowość 2026</span>' : ''}</p>
           <h1 class="pd-title" id="pdT">${esc(titleOf(p))}</h1>
           ${pdVar ? '<p class="pd-var">' + pdVar + '</p>' : ''}
-          <div class="pd-ref">${refChip(p, true)}<span>Numer referencyjny Leroy Merlin</span></div>
+          <div class="pd-ref">${refChip(p, true)}<span>${esc(T.kluczPelny)}</span></div>
           ${cvar.length ? '<div class="pd-colors"><div class="pd-colors-h">' + ic('drop', 16) + '<b>Dostępne kolory w tym wymiarze</b><span>' + (cvar.length + 1) + ' ' + plural(cvar.length + 1, 'wariant', 'warianty', 'wariantów') + '</span></div><div class="pd-colors-l">' + [p].concat(cvar).sort(function (a, b) { return byLight(a.hx, b.hx, a.c, b.c); }).map(function (x) {
             const on = x.ref === p.ref;
-            return '<a class="cvar' + (on ? ' is-on' : '') + '" href="' + H('produkt', { ref: x.ref }) + '"' + (on ? ' aria-current="true"' : '') + ' title="' + esc(cap(x.c)) + ' · LM ' + esc(x.ref) + '"><span class="cvar-img">' + pimg(x.im, '') + '</span><span class="cvar-n">' + dot(x.hx) + esc(cap(x.c)) + '</span><small class="mono">LM ' + esc(x.ref) + '</small>' + (on ? '<span class="cvar-tag">Oglądasz</span>' : '') + '</a>';
+            return '<a class="cvar' + (on ? ' is-on' : '') + '" href="' + H('produkt', { ref: x.ref }) + '"' + (on ? ' aria-current="true"' : '') + ' title="' + esc(cap(x.c)) + ' · ' + esc(T.kluczChip) + ' ' + esc(x.ref) + '"><span class="cvar-img">' + pimg(x.im, '') + '</span><span class="cvar-n">' + dot(x.hx) + esc(cap(x.c)) + '</span><small class="mono">' + esc(T.kluczChip) + ' ' + esc(x.ref) + '</small>' + (on ? '<span class="cvar-tag">Oglądasz</span>' : '') + '</a>';
           }).join('') + '</div></div>' : ''}
           <div class="pd-act">
           <div class="pd-cta">
@@ -1423,12 +1386,12 @@
             <a class="btn btn-primary btn-karta" href="${esc(kartaView(p))}">${ic('file', 16)} Karta produktu PDF</a>
           </div>
           <p class="pd-karta"><a class="link" href="${esc(kartaPdf(p))}" download>${ic('download', 15)} Pobierz kartę A4 PDF</a></p>
-          <p class="pd-note">${ic('info', 16)} Cena i dostępność: w systemie sklepu Leroy Merlin.</p>
+          <p class="pd-note">${ic('info', 16)} ${esc(T.cenaDostepnosc)}</p>
           </div>
           ${pdSizes(p)}
           ${vvar.length ? '<div class="pd-colors"><div class="pd-colors-h">' + ic('layers', 16) + '<b>Dostępne wersje</b><span>' + (vvar.length + 1) + ' ' + plural(vvar.length + 1, 'wersja', 'wersje', 'wersji') + '</span></div><div class="pd-colors-l">' + [p].concat(vvar).sort(function (a, b) { return String(a.ver).localeCompare(String(b.ver), 'pl') || String(a.ref).localeCompare(String(b.ref)); }).map(function (x) {
             const on = x.ref === p.ref;
-            return '<a class="cvar' + (on ? ' is-on' : '') + '" href="' + H('produkt', { ref: x.ref }) + '"' + (on ? ' aria-current="true"' : '') + ' title="' + esc(cap(x.ver)) + ' · LM ' + esc(x.ref) + '"><span class="cvar-img">' + pimg(x.im, '') + '</span><span class="cvar-n">' + esc(cap(x.ver)) + '</span><small class="mono">LM ' + esc(x.ref) + '</small>' + (on ? '<span class="cvar-tag">Oglądasz</span>' : '') + '</a>';
+            return '<a class="cvar' + (on ? ' is-on' : '') + '" href="' + H('produkt', { ref: x.ref }) + '"' + (on ? ' aria-current="true"' : '') + ' title="' + esc(cap(x.ver)) + ' · ' + esc(T.kluczChip) + ' ' + esc(x.ref) + '"><span class="cvar-img">' + pimg(x.im, '') + '</span><span class="cvar-n">' + esc(cap(x.ver)) + '</span><small class="mono">' + esc(T.kluczChip) + ' ' + esc(x.ref) + '</small>' + (on ? '<span class="cvar-tag">Oglądasz</span>' : '') + '</a>';
           }).join('') + '</div></div>' : ''}
           <dl class="attrs">${attrs.map(function (a) { return '<div><dt>' + a[0] + '</dt><dd>' + a[1] + '</dd></div>'; }).join('')}</dl>
         </section>
@@ -1463,7 +1426,7 @@
 
 
       ${zest.length ? `<section class="pd-sec" aria-labelledby="zT">
-        <div class="sec-h"><div><h2 id="zT">Produkty możliwe do dobrania</h2><p>Produkty z oferty w Leroy Merlin, które można dobrać do tej serii w projekcie.</p></div></div>
+        <div class="sec-h"><div><h2 id="zT">Produkty możliwe do dobrania</h2><p>${esc(T.zestawOpis)}</p></div></div>
         <div class="zestaw">${zest.map(function (z) {
           const zs = SP.serie(z.fam);
           const zp = z.q ? SP.products.filter(function (x) { return x.fam === z.fam && norm(x.s).indexOf(norm(z.q)) !== -1; })[0] : null;
@@ -1515,7 +1478,7 @@
       <thead><tr><th>Dokument</th><th>Dotyczy</th><th style="text-align:right">Rozmiar</th><th><span class="sr">Pobierz</span></th></tr></thead>
       <tbody>${keys.map(function (k) {
         const d = D[k], href = DOC_BASE + d.f;
-        const fams = d.lm ? (d.fams.length > 6 && d.typ === 'gw' ? 'Wszystkie indeksy w ofercie LM' : d.fams.join(', ')) : 'Nie dotyczy indeksów LM';
+        const fams = d.lm ? (d.fams.length > 6 && d.typ === 'gw' ? T.dokWszystkie : d.fams.join(', ')) : T.dokNieDotyczy;
         return `<tr${d.lm ? '' : ' class="is-off"'}>
           <td><div class="f-file">${extBadge('PDF')}<div><b>${esc(d.t)}</b><small>${esc(d.f)} · ${d.str} ${plural(d.str, 'strona', 'strony', 'stron')}</small></div></div></td>
           <td>${d.typ === 'gw' ? '<span class="st st-ok">' + ic('shield', 12, 1.8) + ' Karta gwarancyjna</span> ' : ''}<small class="docs-fams">${esc(fams)}</small></td>
@@ -1526,7 +1489,7 @@
           </div></td>
         </tr>`;
       }).join('')}</tbody>
-      <tfoot><tr><td colspan="2"><b>${keys.length} ${plural(keys.length, 'dokument', 'dokumenty', 'dokumentów')}</b> · instrukcje montażu przypisane do serii, karta gwarancyjna Stabilsafe v15.25 do wszystkich indeksów LM</td><td class="num"><b>${nf(mbAll, 1)} MB</b></td><td></td></tr></tfoot>
+      <tfoot><tr><td colspan="2"><b>${keys.length} ${plural(keys.length, 'dokument', 'dokumenty', 'dokumentów')}</b> · ${esc(T.dokStopka)}</td><td class="num"><b>${nf(mbAll, 1)} MB</b></td><td></td></tr></tfoot>
     </table></div>`;
   }
 
@@ -1623,7 +1586,7 @@
         <div>
           <span class="eyebrow">Akademia</span>
           <h1 class="page-title" style="margin-top:18px">Filmy, prezentacje i katalog</h1>
-          <p class="page-sub">Materiały szkoleniowe Schedpol dla projektantów i zespołów Leroy Merlin: ${V.length} ${plural(V.length, 'film', 'filmy', 'filmów')} z kanału YouTube Schedpol, prezentacje i katalog produktów.</p>
+          <p class="page-sub">${esc(fmt(T.akademiaOpis, { filmy: V.length + ' ' + plural(V.length, 'film', 'filmy', 'filmów') }))}</p>
         </div>
         <a class="btn" href="${esc(SP.ytChannel || 'https://www.youtube.com/@schedpol')}" target="_blank" rel="noopener">${ic('play', 16)} Kanał YouTube Schedpol ${ic('external', 14)}</a>
       </header>
@@ -1654,7 +1617,7 @@
           const vs = shown.filter(function (v) { return v.g === g.k; });
           return `<div class="ak-grp"><h3>${esc(g.l)}</h3><div class="yt-grid${g.k === '360' ? ' is-short' : ''}">${vs.map(function (v) { return ytHTML(v, true); }).join('')}</div></div>`;
         }).join('')}
-        <p class="hcats-note">Filmy są osadzone z serwisu YouTube (tryb bez plików cookie do chwili odtworzenia) oraz z odtwarzacza Leroy Merlin.</p>
+        <p class="hcats-note">${esc(T.akademiaNota)}</p>
       </section>
     </div>`;
   }
@@ -1722,13 +1685,32 @@
     if (!f) return;
     f.classList.add('is-open'); scrim(true);
   }
+  /* 02.12: ekran dotykowy bez klawiatury (kiosk, F11). Windows pokazuje klawiaturę ekranową tylko po stuknięciu w pole —
+     przy fokusie ustawianym skryptem (okno wyszukiwania z lupy) wywołujemy ją przez VirtualKeyboard API (Edge/Chrome);
+     bez API — podpowiedź „Stuknij w pole…”. Na komputerze z myszą nic się nie zmienia. */
+  const DOTYK = (navigator.maxTouchPoints || 0) > 0 && !!window.matchMedia && matchMedia('(any-pointer: coarse)').matches;
+  function klawiatura(inp) {
+    if (!DOTYK || !inp) return;
+    const vk = navigator.virtualKeyboard;
+    if (vk && typeof vk.show === 'function') {
+      if (!inp.dataset.vk) {
+        inp.dataset.vk = '1';
+        inp.setAttribute('virtualkeyboardpolicy', 'manual');                       // klawiaturą steruje strona
+        inp.addEventListener('click', function () { try { vk.show(); } catch (e) { /* brak */ } });
+      }
+      try { vk.show(); } catch (e) { /* przeglądarka odmówiła — zostaje stuknięcie */ }
+    } else if (!inp.dataset.vk) {
+      inp.dataset.vk = '1';
+      inp.insertAdjacentHTML('afterend', '<small class="vk-hint" style="display:block;margin:6px 2px 0;font-size:12.5px;color:#6b6b6b">Stuknij w pole, aby wyświetlić klawiaturę</small>');
+    }
+  }
   function openSearch() {
     closeAll();
     lastFocus = document.activeElement;
     const c = $('#cmd'), inp = $('#cmdInput');
     c.hidden = false; inp.value = '';
     cmdSearch.paint();
-    setTimeout(function () { inp.focus(); }, 30);
+    setTimeout(function () { inp.focus(); klawiatura(inp); }, 30);
   }
   function closeMenu() {
     $('#navLinks').classList.remove('is-open');

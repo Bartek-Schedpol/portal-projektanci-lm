@@ -1,40 +1,31 @@
-# Strefa projektanta Schedpol × Leroy Merlin — makieta
+# Strefa projektanta Schedpol × Leroy Merlin
 
-Klikalna makieta portalu dla projektantów sieci Leroy Merlin (koncepcja A „Biblioteka”):
-wyszukiwarka po numerze referencyjnym LM, katalog z filtrami, karta produktu z plikami do pobrania,
-Centrum plików z paczkami serii, teczka plików oraz karty produktów PDF (A4) dla 371 indeksów.
+Portal Schedpol dla architektów i projektantów sieci Leroy Merlin: wyszukiwarka po kluczu produktu sieci, katalog z filtrami,
+karta produktu z plikami do pobrania (packshoty, rysunki, modele 3D, karty produktów PDF, instrukcje, karty gwarancyjne),
+Centrum plików z paczkami serii oraz Akademia (filmy i materiały).
 
-**Podgląd:** https://bartek-schedpol.github.io/portal-projektanci-lm/
+**Adres:** https://bartek-schedpol.github.io/portal-projektanci-lm/
 
-> Makieta poglądowa — nie jest działającym serwisem. Działa pobieranie kart produktów PDF, kart gwarancyjnych i instrukcji montażu; pozostałe pliki są symulowane.
-> Ceny i dostępność produktów: w systemie sklepu Leroy Merlin. Zdjęcia aranżacyjne są wizualizacjami poglądowymi.
+> Ceny i dostępność produktów: w systemie sklepu sieci. Zdjęcia aranżacyjne są wizualizacjami poglądowymi.
 
 ## Struktura
 
 | Folder | Zawartość |
 |---|---|
-| `a-biblioteka/` | makieta portalu (HTML/CSS/JS bez frameworków, router na hashach) |
-| `karta/` | szablon karty produktu A4 — podgląd: `karta/index.html?ref=<nr ref. LM>` |
-| `assets/data.js` | 371 indeksów i 23 serie (generowane z materiałów Schedpol) |
-| `assets/filmy.js` | filmy z kanału YouTube Schedpol (ID sprawdzone oEmbed) i materiały Akademii |
-| `assets/bokmapa.js` | mapa regionów BOK (wektor z przeglądu oferty) |
-| `assets/lm.js` | gama, EAN i kod dostawcy z eksportu referencji LM (26.03.2026) |
-| `assets/packshoty.js` | packshot każdego indeksu wg serii, koloru i kształtu (paczka e-commerce), zdjęcia dodatkowe |
-| `assets/rysunki.js`, `assets/img/rys/` | rysunki techniczne do kart |
-| `assets/dokumenty.js`, `assets/dokumenty/` | karty gwarancyjne i instrukcje montażu przypisane do indeksów |
-| `assets/karty/` | wygenerowane karty produktów PDF — **wersja robocza, do przebudowy** |
-| `assets/fonts/` | Roboto (krój strony) i Roboto Condensed (Apache 2.0, karty PDF) |
-| `assets/znaki/` | logo Schedpol, znak Leroy Merlin, logo Sensea, znaki gwarancji |
-| `_narzedzia/` | skrypty Pythona do odświeżenia danych, zasobów i kart (wymagają materiałów źródłowych spoza repozytorium) |
+| (katalog główny) | portal PL: `index.html` (Start), `podstrony.html` (Katalog, Pliki, Akademia, karta produktu) |
+| `en/`, `ro/` | wersje językowe generowane z PL (`_narzedzia/19_wersje_jezykowe.py`) |
+| `a-biblioteka/` | silnik portalu: `a.js`, `a.css` (wspólne dla sieci) |
+| `karta/` | szablon karty produktu A4 — podgląd: `karta/index.html?ref=<klucz produktu>` |
+| `assets/siec.js` | ustawienia sieci: nazwa, kolory, logo, klucz produktu, teksty, reguły asortymentu |
+| `assets/data.js` i pozostałe `assets/*.js` | dane produktów, zdjęcia, rysunki, dokumenty, filmy, modele 3D |
+| `_narzedzia/` | skrypty Pythona do odświeżania danych, kart PDF, wersji językowych i publikacji |
 
 ## Uruchomienie lokalne
 
 ```
 python -m http.server 8766
 ```
-i otwórz http://localhost:8766/ (makieta działa też po otwarciu `a-biblioteka/index.html` z dysku).
-
-Skrót klawiszowy `H` chowa pasek prezentera, strzałki ← → przełączają ekrany.
+i otwórz http://localhost:8766/
 
 © SCHEDPOL Sp. z o.o. Materiały produktowe (zdjęcia, rysunki, opisy) są własnością Schedpol i nie podlegają licencji open source.
-Znaki Sensea i Leroy Merlin należą do ich właścicieli i zostały użyte wyłącznie na potrzeby makiety.
+Znaki towarowe sieci i marek należą do ich właścicieli.

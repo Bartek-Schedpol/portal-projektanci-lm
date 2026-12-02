@@ -8,7 +8,8 @@
   var D = window.I18N || null;
   if (/[?&]debug=1/.test(location.search)) window.I18N_DEBUG = 1;   // brakujące tłumaczenia -> window.I18N_MISS
   var LANG = (D && D.lang) || 'pl';
-  var LANGS = [{ k: 'pl', dir: 'v2', n: 'Polski' }, { k: 'en', dir: 'en', n: 'English' }, { k: 'ro', dir: 'ro', n: 'Română' }];
+  var LANGS = [{ k: 'pl', dir: 'v2', n: 'Polski' }, { k: 'en', dir: 'en', n: 'English' }, { k: 'ro', dir: 'ro', n: 'Română' }, { k: 'de', dir: 'de', n: 'Deutsch' }]
+    .filter(function (l) { return !window.SIEC || (window.SIEC.jezyki || ['pl']).indexOf(l.k) !== -1; });   // języki sieci (assets/siec.js)
   try { localStorage.setItem('sp-lang', LANG); } catch (e) { /* bez pamięci */ }
 
   /* ---------- przełącznik ---------- */
@@ -16,7 +17,7 @@
   var PLDIR = /github\.io$/.test(location.hostname) ? '' : 'v2';
   function hrefFor(k) {
     var L = LANGS.filter(function (x) { return x.k === k; })[0], dir = k === 'pl' ? PLDIR : L.dir;
-    var m = location.pathname.match(/^(.*?\/)(?:(?:en|ro|v2)\/)?([^\/]*)$/) || ['', '/', ''];
+    var m = location.pathname.match(new RegExp('^(.*?\/)(?:(?:' + LANGS.map(function (l) { return l.dir; }).join('|') + ')\/)?([^\/]*)$')) || ['', '/', ''];
     return m[1] + (dir ? dir + '/' : '') + (m[2] || 'index.html') + location.search + location.hash;
   }
   function switcher() {
@@ -71,7 +72,7 @@
     /* linki przełącznika muszą nadążać za zmianą podstrony (#/katalog, #/produkt…) */
     window.addEventListener('hashchange', function () {
       document.querySelectorAll('.sp-lang-dd a[data-lang], .sp-lang-m a').forEach(function (a, i) {
-        var k = a.getAttribute('data-lang') || LANGS[i % 3].k; a.setAttribute('href', hrefFor(k));
+        var k = a.getAttribute('data-lang') || LANGS[i % LANGS.length].k; a.setAttribute('href', hrefFor(k));
       });
     });
   }
@@ -81,7 +82,7 @@
   /* ---------- tłumaczenie ---------- */
   var EX = D.exact || {}, PH = (D.phrases || []).slice().sort(function (a, b) { return b[0].length - a[0].length; });
   var NUM = /\d+(?:[  ]\d{3})*(?:[.,]\d+)?/g;
-  var PREF = /^(Podgląd|Pobierz|Odtwórz film|Pobierz ZIP|Dodaj do Plików|Usuń z Plików|Usuń filtr|Kopiuj nr ref\. LM|Dodano do Plików|Zaktualizowano w Plikach|Marka|Cechy serii|Kategoria|Szukaj|Konto|Znak gwarancji producenta): (.+)$/;
+  var PREF = /^(Podgląd|Pobierz|Odtwórz film|Pobierz ZIP|Dodaj do Plików|Usuń z Plików|Usuń filtr|Kopiuj nr ref\. [A-Z]+|Kopiuj kod EAN|Dodano do Plików|Zaktualizowano w Plikach|Marka|Cechy serii|Kategoria|Szukaj|Konto|Znak gwarancji producenta): (.+)$/;
   var cache = {};
   /* wzorce z wstawką {x} (fraza z wyszukiwarki, nazwa serii) — wstawka zostaje bez zmian */
   var XT = Object.keys(EX).filter(function (k) { return k.indexOf('{x}') !== -1 && k.indexOf('{d}') === -1; }).sort(function (a, b) { return b.length - a.length; }).map(function (k) {

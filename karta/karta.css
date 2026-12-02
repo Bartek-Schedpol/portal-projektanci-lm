@@ -141,8 +141,8 @@ img.is-mult { mix-blend-mode: multiply; }
 .pack .pk-brand img[src$="sensea.png"] { height: 4.4mm; }
 .draw { height: 70mm; }
 
-/* 20.11.2026: blok nr ref. w zieleni Leroy Merlin (#78BE20); etykiety pogrubione dla czytelności na zieleni */
-.refbox { background: #78BE20; }
+/* 20.11.2026: blok klucza produktu w kolorze sieci (--siec z assets/siec.js); etykiety pogrubione dla czytelności */
+.refbox { background: var(--siec); }
 .rb-k { font-weight: 600; opacity: 1; }
 .rb-g { font-weight: 600; opacity: 1; }
 

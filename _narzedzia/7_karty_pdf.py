@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """Karty produktów PDF (A4) dla wszystkich indeksów z assets/data.js.
 
-Szablon: karta/index.html?ref=<nr>&druk=1  →  Edge bez okna (print-to-pdf)  →  assets/karty/Karta-produktu_LM<nr>.pdf
+Szablon: karta/index.html?ref=<nr>&druk=1  →  Edge bez okna (print-to-pdf)  →  assets/karty/<kartaPrefiks><nr>.pdf
+Przedrostek nazwy pliku i port podglądu: assets/siec.js (pliki.kartaPrefiks, podglad.port) — skrypt silnika, wspólny dla sieci.
 Ten sam szablon jest podglądem w portalu, więc karta i strona nie rozjadą się treściowo.
 
-Wymaga działającego podglądu:  python -m http.server 8766 --directory "<...>\\koncepcja-portalu"
+Wymaga działającego podglądu:  python -m http.server <port z siec.js> --directory "<folder portalu>"
 Użycie:
   python 7_karty_pdf.py                 -> wszystkie indeksy
   python 7_karty_pdf.py 89189409 9...   -> tylko wskazane
@@ -17,7 +18,11 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "assets", "karty")
-BASE = "http://localhost:8766/karta/index.html?druk=1&ref="
+sys.path.insert(0, HERE)
+import siec as _siec
+S = _siec.wczytaj()
+PORT = S["podglad"]["port"]
+BASE = "http://localhost:%d/karta/index.html?druk=1&ref=" % PORT
 EDGE = r"C:\Program Files\Google\Chrome\Application\chrome.exe"   # Chrome: Edge 157 bez okna nie drukuje PDF (11.2026)
 if not os.path.exists(EDGE):
     EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
@@ -31,7 +36,7 @@ def refs_all():
 
 
 def pdf_path(ref):
-    return os.path.join(OUT, "Karta-produktu_LM%s.pdf" % ref)
+    return os.path.join(OUT, "%s%s.pdf" % (S["pliki"]["kartaPrefiks"], ref))
 
 
 def one(ref):
@@ -95,7 +100,7 @@ def main():
     try:
         urllib.request.urlopen(BASE.split("karta/")[0] + "karta/index.html", timeout=5).read(1)
     except Exception as e:
-        sys.exit("Serwer podglądu nie odpowiada (%s) — uruchom: python -m http.server 8766 w folderze koncepcja-portalu" % e)
+        sys.exit("Serwer podglądu nie odpowiada (%s) — uruchom: python -m http.server %d w folderze portalu" % (e, PORT))
     os.makedirs(OUT, exist_ok=True)
     refs = [a for a in args if a.isdigit()] or refs_all()
     if "--kontrola" not in args:

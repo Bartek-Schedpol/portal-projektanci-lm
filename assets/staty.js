@@ -3,8 +3,10 @@
    filmy, kontakt z BOK (tel./mail), dodanie do teczki. Nie zbiera danych osobowych ani treści formularzy poza frazą wyszukiwania.
    Identyfikator strony z panelu Umami: Settings → Websites → Website ID. Pusty = statystyki wyłączone. */
 (function () {
-  var WEBSITE_ID = 'df4ffe92-0510-43c8-8db9-a02e0fff826a';                                   // ← wpisać Website ID z Umami
-  var HOST = 'bartek-schedpol.github.io';                // zliczamy tylko stronę publiczną (nie podgląd lokalny)
+  var CFG = (window.SIEC && window.SIEC.statystyki) || {};   // ustawienia sieci (assets/siec.js → statystyki)
+  var WEBSITE_ID = CFG.umami || '';                      // Website ID z Umami; pusty = statystyki wyłączone
+  var HOST = CFG.host || '';                             // zliczamy tylko stronę publiczną (nie podgląd lokalny)
+  var PREF = CFG.prefiks || '', PORTAL = CFG.portal || '';   // wspólne konto Umami dla kilku sieci: przedrostek adresów i znacznik portalu
   if (!WEBSITE_ID || location.hostname !== HOST) return;
 
   var s = document.createElement('script');
@@ -24,8 +26,8 @@
     var lm = location.pathname.match(/\/(v2|en|ro)\//), ver = lm ? lm[1] : (/v1\.html/.test(location.pathname) ? 'v1' : 'v2');   // 26.11: PL w katalogu głównym liczona jako v2   // 25.11: także /en/ i /ro/
     var h = location.hash || '', m = h.match(/^#\/([a-z]+)/), scr = m ? m[1] : 'start';
     if (/podstrony\.html/.test(location.pathname) && !m) scr = 'katalog';
-    var ref = (h.match(/ref=(\d+)/) || [])[1];
-    return '/' + ver + '/' + scr + (scr === 'produkt' && ref ? '/' + ref : '');
+    var ref = (h.match(/ref=([0-9A-Za-z]+)/) || [])[1];
+    return PREF + '/' + ver + '/' + scr + (scr === 'produkt' && ref ? '/' + ref : '');
   }
   var last = '';
   function pageview() {
@@ -35,7 +37,7 @@
   window.addEventListener('hashchange', function () { setTimeout(pageview, 50); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pageview); else pageview();
 
-  function ev(name, data) { send(function (um) { um.track(name, data); }); }
+  function ev(name, data) { if (PORTAL) data.portal = PORTAL; send(function (um) { um.track(name, data); }); }
 
   /* kliknięcia: pobrania, kontakt, filmy, teczka */
   document.addEventListener('click', function (e) {

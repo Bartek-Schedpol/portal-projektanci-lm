@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Słownik wersji językowych portalu (25.11.2026): PL | EN | RO  ->  assets/i18n-en.js, assets/i18n-ro.js
-Tłumaczenie AI (decyzja użytkownika 25.11.2026) — bez weryfikacji native speakera. Dane PL (kontakty, warunki, nr ref. LM) zostają.
+Słownik SILNIKA (wspólny dla sieci) — teksty z nazwą sieci są w _narzedzia/slownik_siec.txt (01.12.2026).
+Tłumaczenie AI (decyzja użytkownika 25.11.2026) — bez weryfikacji native speakera. Dane PL (kontakty, warunki, numery produktów sieci) zostają.
 EXACT: dokładny tekst albo wzorzec z liczbami {n} (silnik: assets/i18n.js). PHRASES: frazy podmieniane w tekstach złożonych.
 Dopisywanie: uruchom portal w wersji EN z ?debug=1 -> window.I18N_MISS w konsoli pokazuje brakujące teksty.
 """
@@ -15,6 +16,7 @@ Pliki | Files | Fișiere
 Akademia | Academy | Academie
 Kontakt | Contact | Contact
 Centrum plików | File centre | Centru de fișiere
+Stuknij w pole, aby wyświetlić klawiaturę | Tap the field to show the keyboard | Atingeți câmpul pentru a afișa tastatura
 Portal architekta i projektanta | Portal for architects and designers | Portal pentru arhitecți și designeri
 Strefa projektanta Schedpol | Schedpol designer zone | Zona designerului Schedpol
 Katalog — Strefa projektanta Schedpol | Catalogue — Schedpol designer zone | Catalog — Zona designerului Schedpol
@@ -23,7 +25,6 @@ Centrum plików — Strefa projektanta Schedpol | File centre — Schedpol desig
 Akademia — Strefa projektanta Schedpol | Academy — Schedpol designer zone | Academie — Zona designerului Schedpol
 Start — Strefa projektanta Schedpol | Home — Schedpol designer zone | Acasă — Zona designerului Schedpol
 Projektuj łazienki z produktami Schedpol i Sensea | Design bathrooms with Schedpol and Sensea products | Proiectează băi cu produse Schedpol și Sensea
-Rysunki techniczne, modele {n}D i karty produktów do każdej pozycji z oferty Leroy Merlin — wyszukasz je po numerze ref. LM. | Technical drawings, 3D models and product sheets for every item in the Leroy Merlin range — find them by LM reference number. | Desene tehnice, modele 3D și fișe de produs pentru fiecare articol din oferta Leroy Merlin — le găsești după numărul de referință LM.
 Przejdź do katalogu | Go to catalogue | Mergi la catalog
 Akademia projektanta | Designer academy | Academia designerului
 {n} produktów | {n} products | {n} produse
@@ -31,14 +32,10 @@ Akademia projektanta | Designer academy | Academia designerului
 {n} serii | {n} series | {n} serii
 {n} seria | {n} series | {n} serie
 Pliki bez logowania | Files without logging in | Fișiere fără autentificare
-Znajdź produkt po numerze ref. LM | Find a product by LM ref. number | Găsește un produs după nr. ref. LM
-Wpisz nr ref. LM, kod EAN albo wymiar brodzika — od razu zobaczysz komplet plików. | Enter the LM ref. number, EAN code or tray size — you'll see the full set of files right away. | Introdu nr. ref. LM, codul EAN sau dimensiunea cădiței — vei vedea imediat setul complet de fișiere.
 Szukaj | Search | Caută
 Szukaj w katalogu | Search the catalogue | Caută în catalog
 np. {n}, EAN lub {n} × {n} | e.g. {n}, EAN or {n} × {n} | ex. {n}, EAN sau {n} × {n}
-Szukaj po nr ref. LM, kodzie EAN lub wymiarze | Search by LM ref. number, EAN code or size | Caută după nr. ref. LM, cod EAN sau dimensiune
 Karta PDF | PDF sheet (PL) | Fișă PDF (PL)
-{n} lat współpracy z Leroy Merlin | {n} years of cooperation with Leroy Merlin | {n} de ani de colaborare cu Leroy Merlin
 Razem od {n} roku | Together since {n} | Împreună din {n}
 kompletność dostaw w {n} r. | delivery completeness in {n} | completitudinea livrărilor în {n}
 dnia | days | zile
@@ -51,25 +48,19 @@ dropshipping od {n} produktu | dropshipping from {n} product | dropshipping de l
 Jedno miejsce na pliki do projektu | One place for all project files | Un singur loc pentru fișierele de proiect
 Wszystko, czego potrzebujesz, żeby wstawić produkt do projektu łazienki | Everything you need to place a product in a bathroom design | Tot ce ai nevoie pentru a include un produs în proiectul băii
 Rysunek, model {n}D i karta PDF — pobierasz osobno albo wszystko naraz w ZIP | Drawing, 3D model and PDF sheet — download separately or all at once as a ZIP | Desen, model 3D și fișă PDF — descarci separat sau totul odată în ZIP
-Strefa projektanta zbiera w jednym miejscu dane techniczne produktów Schedpol i Sensea dostępnych w Leroy Merlin. | The designer zone brings together technical data for Schedpol and Sensea products available at Leroy Merlin. | Zona designerului reunește datele tehnice ale produselor Schedpol și Sensea disponibile la Leroy Merlin.
-Każda pozycja ma numer ref. LM, wymiary, rysunek z pozycją odpływu i model {n}D. | Every item has an LM ref. number, dimensions, a drawing with the drain position and a 3D model. | Fiecare articol are nr. ref. LM, dimensiuni, desen cu poziția scurgerii și model 3D.
 Pliki wybrane z różnych kart odkładasz do Plików i pobierasz razem, gotowe do przekazania klientowi albo wykonawcy. | Collect files from different products in Files and download them together, ready to hand over to a client or contractor. | Adaugi fișiere din diferite produse în Fișiere și le descarci împreună, gata de predat clientului sau constructorului.
 O portalu | About the portal | Despre portal
 Doradca techniczny Schedpol | Schedpol technical advisor | Consultant tehnic Schedpol
 pomoc przy doborze produktu | help choosing a product | ajutor la alegerea produsului
-Numer ref. LM i gama przy każdej pozycji | LM ref. number and range for every item | Nr. ref. LM și gama pentru fiecare articol
 Modele {n}D z odpływem w miejscu jak w produkcie | 3D models with the drain where it is in the product | Modele 3D cu scurgerea poziționată ca în produs
 Karty produktów PDF do wydruku A{n} | PDF product sheets for A4 printing (PL) | Fișe de produs PDF pentru imprimare A4 (PL)
-produktów w ofercie LM | products in the LM range | produse în oferta LM
 serie Schedpol i Sensea | Schedpol and Sensea series | serii Schedpol și Sensea
 brodzików | shower trays | cădițe de duș
 odpływów liniowych | linear drains | rigole liniare
 Nowości {n} | New in {n} | Noutăți {n}
-Nowe serie w ofercie Leroy Merlin | New series in the Leroy Merlin range | Serii noi în oferta Leroy Merlin
 Cały katalog | Full catalogue | Tot catalogul
 Nowość | New | Nou
 Nowość {n} | New {n} | Nou {n}
-Oferta w Leroy Merlin | Range at Leroy Merlin | Oferta la Leroy Merlin
 Kategorie | Categories | Categorii
 Kategoria | Category | Categorie
 Kategoria: | Category: | Categorie:
@@ -93,9 +84,7 @@ Brodzik Schedpol Balans w aranżacji łazienki | Schedpol Balans shower tray in 
 Zamówienie przez BOK | Order via Customer Service | Comandă prin Serviciul Clienți
 Nie ma tego produktu na stanie? Zamów! | Not in stock? Order it! | Produsul nu este în stoc? Comandă-l!
 Biuro Obsługi Klienta Schedpol · pon.–pt. {n}:{n}–{n}:{n} | Schedpol Customer Service · Mon–Fri {n}:{n}–{n}:{n} (CET) | Serviciul Clienți Schedpol · Lun–Vin {n}:{n}–{n}:{n} (CET)
-Numer referencyjny Leroy Merlin | Leroy Merlin reference number (Poland) | Număr de referință Leroy Merlin (Polonia)
 Podgląd karty A{n} przed pobraniem | Preview the A4 sheet before downloading (PL) | Previzualizează fișa A4 înainte de descărcare (PL)
-Cena i dostępność: w systemie sklepu Leroy Merlin. | Price and availability: in the Leroy Merlin store system. | Preț și disponibilitate: în sistemul magazinului Leroy Merlin.
 Gwarancja | Warranty | Garanție
 Warunek: montaż zgodnie z instrukcją, przez osobę o odpowiednich kwalifikacjach. Zakres i terytorium — karta gwarancyjna Stabilsafe v{n}. Gwarancja nie ogranicza ustawowych praw kupującego. | Condition: installation according to the instructions by a suitably qualified person. Scope and territory — Stabilsafe warranty card v{n} (PL). The warranty does not limit the buyer's statutory rights. | Condiție: montaj conform instrucțiunilor, de către o persoană calificată. Domeniu și teritoriu — certificatul de garanție Stabilsafe v{n} (PL). Garanția nu limitează drepturile legale ale cumpărătorului.
 Centrum plików cyfrowych | Digital file centre | Centru de fișiere digitale
@@ -120,7 +109,6 @@ Kształt | Shape | Formă
 Seria | Series | Serie
 Marka | Brand | Marcă
 Gama | Range | Gamă
-Gama LM | LM range | Gama LM
 Technologia | Technology | Tehnologie
 Wersja | Version | Versiune
 Dostępne wersje | Available versions | Versiuni disponibile
@@ -168,7 +156,6 @@ O firmie · YouTube Schedpol | About the company · YouTube Schedpol (PL) | Desp
 Prezentacja · brodziki wysokie · YouTube Schedpol | Presentation · high shower trays · YouTube Schedpol (PL) | Prezentare · cădițe înalte · YouTube Schedpol (PL)
 Prezentacja · technologia Stabilsound · YouTube Schedpol | Presentation · Stabilsound technology · YouTube Schedpol (PL) | Prezentare · tehnologia Stabilsound · YouTube Schedpol (PL)
 Prezentacja · technologia Stabilsound Plus · YouTube Schedpol | Presentation · Stabilsound Plus technology · YouTube Schedpol (PL) | Prezentare · tehnologia Stabilsound Plus · YouTube Schedpol (PL)
-Montaż · treść wygenerowana przez AI · film Leroy Merlin | Installation · AI-generated content · Leroy Merlin video | Montaj · conținut generat de AI · videoclip Leroy Merlin
 Treść wygenerowana przez AI | AI-generated content | Conținut generat de AI
 Antypoślizgowość | Slip resistance | Rezistență la alunecare
 klasa A — DIN EN {n}:{n} (załącznik A) | class A — DIN EN {n}:{n} (annex A) | clasa A — DIN EN {n}:{n} (anexa A)
@@ -198,7 +185,6 @@ Aranżacja — wizualizacja poglądowa | Room setting — illustrative visualisa
 Dodaj pliki do Plików | Add files to Files | Adaugă fișierele în Fișiere
 Dodaj do Plików | Add to Files | Adaugă în Fișiere
 Dodaj pliki produktu {n} do Plików | Add files of product {n} to Files | Adaugă fișierele produsului {n} în Fișiere
-Kopiuj nr ref. LM | Copy LM ref. no. | Copiază nr. ref. LM
 Typy plików | File types | Tipuri de fișiere
 Podgląd przed pobraniem | Preview before downloading | Previzualizare înainte de descărcare
 Podgląd | Preview | Previzualizare
@@ -214,7 +200,6 @@ Pobierz PDF | Download PDF (PL) | Descarcă PDF (PL)
 {n} plików w {n} pozycji | {n} files in {n} item | {n} fișiere în {n} poziție
 Karta gwarancyjna | Warranty card (PL) | Certificat de garanție (PL)
 Karta gwarancyjna Stabilsafe v{n} | Stabilsafe warranty card v{n} (PL) | Certificat de garanție Stabilsafe v{n} (PL)
-Karta gwarancyjna Stabilsound v{n} — marka katalogowa Schedpol, nie dotyczy indeksów LM | Stabilsound warranty card v{n} (PL) — Schedpol catalogue brand, not for LM items | Certificat de garanție Stabilsound v{n} (PL) — marcă de catalog Schedpol, nu se aplică articolelor LM
 Instrukcja montażu No{n} — brodziki kompozytowe | Installation manual No{n} — composite shower trays (PL) | Instrucțiuni de montaj No{n} — cădițe de duș compozite (PL)
 Instrukcja montażu No{n} — brodziki zintegrowane | Installation manual No{n} — integrated shower trays (PL) | Instrucțiuni de montaj No{n} — cădițe de duș integrate (PL)
 Instrukcja montażu No{n} — brodziki laminowane | Installation manual No{n} — laminated shower trays (PL) | Instrucțiuni de montaj No{n} — cădițe de duș laminate (PL)
@@ -250,8 +235,6 @@ Seria A–Z | Series A–Z | Serie A–Z
 Seria Z–A | Series Z–A | Serie Z–A
 Filtruj katalog | Filter the catalogue | Filtrează catalogul
 nie podano | not specified | nespecificat
-Gama wg eksportu referencji LM z {n}.{n}. | Range per LM reference export of {n}.{n}. | Gama conform exportului de referințe LM din {n}.{n}.
-Gama Leroy Merlin wg eksportu referencji z {n}.{n} | Leroy Merlin range per reference export of {n}.{n} | Gama Leroy Merlin conform exportului de referințe din {n}.{n}
 Filtruj: nr ref., EAN, seria, wymiar, kolor… | Filter: ref. no., EAN, series, size, colour… | Filtrează: nr. ref., EAN, serie, dimensiune, culoare…
 Filtry katalogu | Catalogue filters | Filtrele catalogului
 Zamknij filtry | Close filters | Închide filtrele
@@ -261,9 +244,7 @@ Kafle | Tiles | Plăci
 Widok kafli | Tile view | Vizualizare plăci
 Tabela | Table | Tabel
 Widok tabeli | Table view | Vizualizare tabel
-Katalog · oferta w Leroy Merlin | Catalogue · Leroy Merlin range | Catalog · oferta Leroy Merlin
 Katalog produktów | Product catalogue | Catalog de produse
-{n} produktów w {n} seriach. Każda pozycja ma numer ref. LM, wymiary i komplet plików do projektu. Gama wg eksportu referencji LM z {n}.{n}. | {n} products in {n} series. Every item has an LM ref. number, dimensions and a complete set of project files. Range per LM reference export of {n}.{n}. | {n} produse în {n} serii. Fiecare articol are nr. ref. LM, dimensiuni și un set complet de fișiere pentru proiect. Gama conform exportului de referințe LM din {n}.{n}.
 Wyświetlono {n} z {n} | Showing {n} of {n} | Afișate {n} din {n}
 Pokaż kolejne {n} | Show {n} more | Arată încă {n}
 wyników z {n} | results of {n} | rezultate din {n}
@@ -271,7 +252,6 @@ Wyczyść wszystko | Clear all | Șterge tot
 Wyczyść filtry | Clear filters | Șterge filtrele
 Usuń wyszukiwaną frazę | Remove search phrase | Șterge termenul căutat
 Brak produktów dla tych kryteriów | No products match these criteria | Niciun produs pentru aceste criterii
-Usuń część filtrów albo zmień frazę. Numer ref. LM ma {n} cyfr — wpisz go w całości, np. {n}. | Remove some filters or change the phrase. The LM ref. number has {n} digits — enter it in full, e.g. {n}. | Elimină unele filtre sau schimbă termenul. Nr. ref. LM are {n} cifre — introdu-l complet, ex. {n}.
 Szukaj: | Search: | Caută:
 Akcja | Action | Acțiune
 Rozmiar | Size | Dimensiune
@@ -352,27 +332,17 @@ dokumenty | documents | documente
 indeksów | items | articole
 Dokument | Document | Document
 Dotyczy | Applies to | Se aplică la
-Wszystkie indeksy w ofercie LM | All items in the LM range | Toate articolele din oferta LM
-Nie dotyczy indeksów LM | Not for LM items | Nu se aplică articolelor LM
 {n} dokumentów | {n} documents | {n} documente
-· instrukcje montażu przypisane do serii, karta gwarancyjna Stabilsafe v{n} do wszystkich indeksów LM | · installation manuals assigned to series, Stabilsafe warranty card v{n} for all LM items (all in Polish) | · instrucțiuni de montaj atribuite seriilor, certificat de garanție Stabilsafe v{n} pentru toate articolele LM (toate în limba poloneză)
 {n} strony | {n} pages | {n} pagini
 {n} stron | {n} pages | {n} pagini
 {n} strona | {n} page | {n} pagină
 Filmy, prezentacje i katalog | Videos, presentations and catalogue | Videoclipuri, prezentări și catalog
-Materiały szkoleniowe Schedpol dla projektantów i zespołów Leroy Merlin: {n} filmów z kanału YouTube Schedpol, prezentacje i katalog produktów. | Schedpol training materials for designers and Leroy Merlin teams: {n} videos from the Schedpol YouTube channel, presentations and the product catalogue (all in Polish). | Materiale de instruire Schedpol pentru designeri și echipele Leroy Merlin: {n} videoclipuri de pe canalul YouTube Schedpol, prezentări și catalogul de produse (toate în limba poloneză).
 Kanał YouTube Schedpol | Schedpol YouTube channel | Canalul YouTube Schedpol
 Katalog i prezentacje | Catalogue and presentations | Catalog și prezentări
 Katalog PDF | PDF catalogue (PL) | Catalog PDF (PL)
 Prezentacja PDF | PDF presentation (PL) | Prezentare PDF (PL)
-Przegląd Produktów LM | LM Product Overview | Prezentare generală a produselor LM
-Prezentacja LM PRO | LM PRO presentation | Prezentare LM PRO
-Katalog produktów Schedpol i Sensea w ofercie Leroy Merlin — serie, wymiary, kolory, numery ref. LM, gwarancje z zakresem. Wydanie {n} · PDF, {n} stron, {n} MB. | Catalogue of Schedpol and Sensea products in the Leroy Merlin range — series, sizes, colours, LM ref. numbers, warranties with scope. Edition {n} · PDF in Polish, {n} pages, {n} MB. | Catalogul produselor Schedpol și Sensea din oferta Leroy Merlin — serii, dimensiuni, culori, nr. ref. LM, garanții cu domeniu. Ediția {n} · PDF în poloneză, {n} pagini, {n} MB.
-Katalog produktów Schedpol i Sensea w ofercie Leroy Merlin — serie, wymiary, kolory, numery ref. LM, gwarancje z zakresem. Wydanie {n}.{n} · PDF, {n} stron, {n} MB. | Catalogue of Schedpol and Sensea products in the Leroy Merlin range — series, sizes, colours, LM ref. numbers, warranties with scope. Edition {n}.{n} · PDF in Polish, {n} pages, {n} MB. | Catalogul produselor Schedpol și Sensea din oferta Leroy Merlin — serii, dimensiuni, culori, nr. ref. LM, garanții cu domeniu. Ediția {n}.{n} · PDF în poloneză, {n} pagini, {n} MB.
-Schedpol dla Leroy Merlin: firma, współpraca, technologie brodzików, oferta w LM i rynek PRO. Wydanie {n}.{n} · PDF, {n} slajdy, {n} MB. | Schedpol for Leroy Merlin: company, cooperation, shower tray technologies, LM range and the PRO market. Edition {n}.{n} · PDF in Polish, {n} slides, {n} MB. | Schedpol pentru Leroy Merlin: companie, colaborare, tehnologii de cădițe, oferta LM și piața PRO. Ediția {n}.{n} · PDF în poloneză, {n} diapozitive, {n} MB.
 Filmy szkoleniowe i montażowe | Training and installation videos | Videoclipuri de instruire și montaj
 Kliknij miniaturę, żeby odtworzyć film na stronie. | Click a thumbnail to play the video on the page. Videos are in Polish. | Fă clic pe o miniatură pentru a reda videoclipul pe pagină. Videoclipurile sunt în limba poloneză.
-Filmy są osadzone z serwisu YouTube (tryb bez plików cookie do chwili odtworzenia) oraz z odtwarzacza Leroy Merlin. | Videos are embedded from YouTube (no cookies until played) and from the Leroy Merlin player. | Videoclipurile sunt încorporate din YouTube (fără cookie-uri până la redare) și din playerul Leroy Merlin.
 Temat filmów | Video topic | Tema videoclipurilor
 Montaż brodzików | Shower tray installation | Montajul cădițelor de duș
 Wanny: nośniki i obudowy | Bathtubs: supports and panels | Căzi: suporturi și panouri
@@ -382,18 +352,14 @@ O firmie | About the company | Despre companie
 Przejdź do treści | Skip to content | Salt la conținut
 Szukaj: nr ref., seria, wymiar… | Search: ref. no., series, size… | Caută: nr. ref., serie, dimensiune…
 Szukaj: nr ref., seria, wymiar (skrót: ukośnik) | Search: ref. no., series, size (shortcut: slash) | Caută: nr. ref., serie, dimensiune (scurtătură: bară oblică)
-Nr ref. LM, EAN, seria, wymiar, kolor… | LM ref. no., EAN, series, size, colour… | Nr. ref. LM, EAN, serie, dimensiune, culoare…
 Szukaj w bibliotece | Search the library | Caută în bibliotecă
 Wyszukiwarka | Search | Căutare
 Nawigacja główna | Main navigation | Navigare principală
 Menu | Menu | Meniu
 Stopka | Footer | Subsol
 Schedpol — Strefa projektanta, strona startowa | Schedpol — designer zone, home page | Schedpol — zona designerului, pagina principală
-Anna Nowak · projektantka · LM Poznań | Anna Nowak · designer · LM Poznań | Anna Nowak · designer · LM Poznań
-Konto: Anna Nowak, projektantka, LM Poznań | Account: Anna Nowak, designer, LM Poznań | Cont: Anna Nowak, designer, LM Poznań
 SCHEDPOL Sp. z o.o. · od {n} | SCHEDPOL Sp. z o.o. · since {n} | SCHEDPOL Sp. z o.o. · din {n}
 Pełna oferta — schedpol.pl | Full range — schedpol.pl | Oferta completă — schedpol.pl
-Dane produktów: oferta Schedpol i Sensea dostępna w Leroy Merlin. Ceny i dostępność: w systemie sklepu. | Product data: Schedpol and Sensea range available at Leroy Merlin. Prices and availability: in the store system. | Date despre produse: oferta Schedpol și Sensea disponibilă la Leroy Merlin. Prețuri și disponibilitate: în sistemul magazinului.
 Często szukane | Frequently searched | Căutate frecvent
 Produkty | Products | Produse
 Serie | Series | Serii
@@ -402,7 +368,6 @@ pokaż wszystkie wyniki | show all results | arată toate rezultatele
 {n} wyniki | {n} results | {n} rezultate
 {n} wyników | {n} results | {n} rezultate
 Brak wyników dla „{x}” | No results for “{x}” | Niciun rezultat pentru „{x}”
-Numer ref. LM ma {n} cyfr. Możesz też wpisać serię i wymiar, np. Balans {n}×{n}. | The LM ref. number has {n} digits. You can also enter a series and size, e.g. Balans {n}×{n}. | Nr. ref. LM are {n} cifre. Poți introduce și seria și dimensiunea, ex. Balans {n}×{n}.
 {n} indeks | {n} item | {n} articol
 {n} indeksy | {n} items | {n} articole
 {n} indeksów | {n} items | {n} articole
@@ -502,7 +467,6 @@ Rozmiar paczki: | Package size: | Dimensiunea pachetului:
 lat | years | de ani
 realizacja do {n} dni | delivery within {n} days | livrare în maximum {n} zile
 Dropshipping od {n} produktu · realizacja do {n} dni | Dropshipping from {n} product · delivery within {n} days | Dropshipping de la {n} produs · livrare în maximum {n} zile
-30 lat współpracy Schedpol i Leroy Merlin | 30 years of Schedpol and Leroy Merlin cooperation | 30 de ani de colaborare Schedpol și Leroy Merlin
 Kopiuj link | Copy link | Copiază linkul
 Link do listy plików skopiowany | File list link copied | Linkul listei de fișiere a fost copiat
 Skopiuj link do listy plików: | Copy the file list link: | Copiază linkul listei de fișiere:
@@ -510,7 +474,6 @@ Skopiuj link do karty produktu: | Copy the product page link: | Copiază linkul 
 Minimum logistyczne | Logistics minimum | Minim logistic
 Dropshipping od {n} produktu | Dropshipping from {n} product | Dropshipping de la {n} produs
 Produkty możliwe do dobrania | Matching products | Produse compatibile
-Produkty z oferty w Leroy Merlin, które można dobrać do tej serii w projekcie. | Products from the Leroy Merlin range that can be combined with this series in a project. | Produse din oferta Leroy Merlin care pot fi combinate cu această serie în proiect.
 Strefa prysznica | Shower area | Zona de duș
 Wielkoformatowy panel {n} × {n} cm w grubości {n} lub {n} cm. Montaż na klej, bez skuwania płytek. | Large-format {n} × {n} cm panel, {n} or {n} cm thick. Installed with adhesive, without removing tiles. | Panou de format mare {n} × {n} cm, grosime {n} sau {n} cm. Montaj cu adeziv, fără spargerea faianței.
 Podparcie wanny | Bathtub support | Sprijinirea căzii
@@ -520,7 +483,6 @@ Balans {n}×{n} | Balans {n}×{n} | Balans {n}×{n}
 odpływ {n} | drain {n} | scurgere {n}
 Seria {x} | Series {x} | Seria {x}
 Enter | Enter | Enter
-Czarny mat · LM {n} | Black matt · LM {n} | Negru mat · LM {n}
 Model {n}D · przeciągnij, aby obrócić; kółko myszy przybliża | 3D model · drag to rotate; scroll to zoom | Model 3D · trage pentru a roti; rotița mouse-ului mărește
 Podgląd {n}D — przeciągnij, aby obrócić; kółko myszy przybliża | 3D preview — drag to rotate; scroll to zoom | Previzualizare 3D — trage pentru a roti; rotița mouse-ului mărește
 Podgląd rysunku — plik DWG zawiera ten sam widok w wektorze | Drawing preview — the DWG file contains the same view as vectors | Previzualizarea desenului — fișierul DWG conține aceeași vedere vectorială
@@ -627,7 +589,6 @@ przekroje i infografiki | cross-sections and infographics | secțiuni și infogr
 karty produktów | product sheets | fișe de produs
 Panel | Panel | Panou
 , półokrągły | , quadrant | , semirotundă
-Leroy Merlin | Leroy Merlin | Leroy Merlin
 wymiary w cm | dimensions in cm | dimensiuni în cm
 wymiary w mm | dimensions in mm | dimensiuni în mm
 w archiwum ZIP | in a ZIP archive | în arhivă ZIP
@@ -652,7 +613,21 @@ def norm_key(s):
     return re.sub(r'\d+(?:[  ]\d{3})*(?:[.,]\d+)?', '{n}', s) if '{n}' not in s and '{x}' not in s and '{d}' not in s else s
 
 
-ex, ph = rows(EXACT), rows(PHRASES)
+def siec_rows():
+    """_narzedzia/slownik_siec.txt — teksty zależne od sieci (sekcje [EXACT] i [PHRASES]); bez pliku = sam słownik silnika."""
+    f = os.path.join(HERE, 'slownik_siec.txt')
+    out = {'EXACT': [], 'PHRASES': []}
+    if not os.path.exists(f): return out
+    cur = None
+    for ln in io.open(f, encoding='utf-8').read().splitlines():
+        if not ln.strip() or ln.startswith('#'): continue
+        if ln.strip() in ('[EXACT]', '[PHRASES]'): cur = ln.strip()[1:-1]; continue
+        if cur: out[cur].append(ln)
+    return {k: rows(chr(10).join(v)) if v else [] for k, v in out.items()}
+
+
+SR = siec_rows()
+ex, ph = rows(EXACT) + SR['EXACT'], rows(PHRASES) + SR['PHRASES']
 for li, lang in ((1, 'en'), (2, 'ro')):
     exact = {}
     for r in ex:

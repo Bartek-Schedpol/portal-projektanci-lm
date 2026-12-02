@@ -9,9 +9,10 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../a-biblioteka/a.css">
+<script src="../assets/siec.js?v=20261201a"></script>   <!-- ustawienia sieci: nazwa, kolory, logo, teksty (silnik portalu) -->
 <style>
-:root{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4;--lm:#78BE20;--ink:#141414;--mut:#5C5F66;--line:#E6E6E3;--dark:#151515;--tile:#F4F3F0}
-body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-kontakt{--brand:#943330;--brand-ink:#7A2623;--brand-tint:#F6ECEB}   /* 27.11: Start w zieleni LM, sekcja Kontakt zostaje w czerwieni Schedpol */
+:root{--brand:var(--siec);--brand-ink:var(--siec-ciemny);--brand-tint:var(--siec-jasny);--lm:var(--siec);--ink:#141414;--mut:#5C5F66;--line:#E6E6E3;--dark:#151515;--tile:#F4F3F0}
+body,body .home{--brand:var(--siec);--brand-ink:var(--siec-ciemny);--brand-tint:var(--siec-jasny)}#sek-kontakt{--brand:#943330;--brand-ink:#7A2623;--brand-tint:#F6ECEB}   /* 27.11: Start w zieleni LM, sekcja Kontakt zostaje w czerwieni Schedpol */
 .mbx *{box-sizing:border-box}.mbx{margin:0;font-family:"Inter","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 .mbx a{color:inherit;text-decoration:none}.mb-wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .mb-note{position:fixed;left:16px;bottom:16px;z-index:20;background:#111;color:#fff;font-size:12px;padding:8px 12px;border-radius:8px;opacity:.85}
@@ -27,14 +28,14 @@ body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-ko
 .mb-nav .mb-cta{background:#fff;color:var(--ink);font-weight:600;font-size:14px;padding:11px 20px;border-radius:99px}
 .mb-nav .mb-ic{width:40px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:50%;display:grid;place-items:center}
 .mb-hero .mb-wrap.mb-body{position:relative;z-index:2;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:end;padding-top:92px;padding-bottom:70px}
-.mb-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#B9DD8E;display:flex;align-items:center;gap:10px}
+.mb-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--siec-na-ciemnym);display:flex;align-items:center;gap:10px}
 .mb-eyebrow:before{content:"";width:28px;height:2px;background:var(--brand)}
 .mb-hero h1{font-size:58px;line-height:1.06;letter-spacing:-.02em;font-weight:700;margin:18px 0 20px;max-width:640px}
 .mb-hero p.mb-lead{font-size:17px;line-height:1.6;color:#E4E4E4;max-width:540px;margin:0 0 32px}
 .mb-btns{display:flex;gap:14px;flex-wrap:wrap}.mb-pill{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:15px;border-radius:99px;padding:8px 8px 8px 24px}
 .mb-pill b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
 .mb-pill.mb-p{background:var(--brand);color:#fff}.mb-pill.mb-p b{background:#fff;color:var(--brand)}
-.mb-btns .mb-p{background:#78BE20}.mb-btns .mb-pill.mb-p b{color:#4E8A12}.mb-btns .mb-p:hover{background:#6AAA1B}   /* 27.11: przycisk „Przejdź do katalogu” w zieleni LM */
+.mb-btns .mb-p{background:var(--siec)}.mb-btns .mb-pill.mb-p b{color:var(--siec-ciemny)}.mb-btns .mb-p:hover{background:var(--siec-hover)}   /* 27.11: przycisk „Przejdź do katalogu” w zieleni LM */
 .mb-pill.mb-g{border:1px solid rgba(255,255,255,.5);color:#fff;padding:8px 24px}
 .mb-ticks{display:flex;gap:28px;margin-top:44px;font-size:14px;color:#DADADA;flex-wrap:wrap}.mb-ticks span{display:flex;align-items:center;gap:10px}
 .mb-ticks span:before{content:"✓";width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:11px}
@@ -64,7 +65,7 @@ body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-ko
 .mb-stats b{font-size:44px;font-weight:700;letter-spacing:-.02em;display:block}.mb-stats span{font-size:14px;color:var(--mut)}
 /* sekcja kategorii (ciemna) */
 .mb-s3{background:var(--dark);color:#fff;padding:100px 0}.mb-s3 .mb-top3{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:46px}
-.mb-s3 h2{color:#fff}.mb-s3 p{color:#BDBDBD;font-size:15.5px;line-height:1.7;margin:0}.mb-s3 .mb-eyebrow{color:#B9DD8E}
+.mb-s3 h2{color:#fff}.mb-s3 p{color:#BDBDBD;font-size:15.5px;line-height:1.7;margin:0}.mb-s3 .mb-eyebrow{color:var(--siec-na-ciemnym)}
 .mb-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .mb-card{background:#fff;color:var(--ink);border-radius:16px;padding:24px;display:flex;flex-direction:column;min-height:300px;position:relative}
 .mb-card .mb-tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:700;background:var(--brand);color:#fff;border-radius:99px;padding:4px 10px}
@@ -93,7 +94,7 @@ body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-ko
 .mb-sup-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
 .mb-sup .mb-h{color:#fff}.mb-sup .mb-eyebrow{color:#E9B9B6}.mb-sup p{color:#BDBDBD;font-size:15.5px;line-height:1.7;margin:0 0 16px}
 .mb-hrs{display:inline-flex;align-items:center;gap:8px;font-size:13px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;color:#ddd}
-.mb-hrs:before{content:"";width:7px;height:7px;border-radius:50%;background:#78BE20}
+.mb-hrs:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--siec)}
 .mb-sup-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
 .mb-map svg{width:100%;height:auto;display:block}
 .mb-map path{fill:#2C2C2C;stroke:var(--dark);stroke-width:.8;transition:fill .35s}
@@ -112,7 +113,7 @@ body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-ko
 .mb-tech-t small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:2px}.mb-tech-t b{font-size:17px}
 .mb-tech-c{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.mb-tech-m{font-size:13px;color:var(--mut)}
 .mb-szukaj{margin:-4px -6px -4px auto;border:0;border-radius:7px;background:var(--brand,#943330);color:#fff;font:600 13px "Inter",sans-serif;padding:7px 14px;cursor:pointer;flex:none}.mb-szukaj:hover{filter:brightness(.92)}
-.mb-float .mb-sq,.mb-float .mb-szukaj{background:#78BE20}.mb-float .mb-szukaj:hover{filter:none;background:#6AAA1B}.mb-float .mb-inp:focus-within{border-color:#78BE20}   /* 27.11: karta wyszukiwania w zieleni LM */
+.mb-float .mb-sq,.mb-float .mb-szukaj{background:var(--siec)}.mb-float .mb-szukaj:hover{filter:none;background:var(--siec-hover)}.mb-float .mb-inp:focus-within{border-color:var(--siec)}   /* 27.11: karta wyszukiwania w zieleni LM */
 .mb-inp input{border:0;outline:0;font:inherit;color:var(--ink);flex:1;min-width:0;background:transparent}
 .mbx .mb-nav ul a{color:inherit}
 .mbx footer .mb-wrap{gap:24px;flex-wrap:wrap}
@@ -133,17 +134,17 @@ body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-ko
  .mb-tech{grid-template-columns:52px 1fr}.mb-tech-c{grid-column:1/-1;align-items:flex-start}
  .mb-lmk span{font-size:11px}
 }
-.mb-coop2-h{display:flex;align-items:center;justify-content:space-between;gap:24px}.mb-coop2-h{flex-direction:row-reverse;justify-content:center;gap:40px}.mb-coop2-h>div:first-child{text-align:left}.mb-coop2 .mb-coop2-h .mb-eyebrow{color:#78BE20}.mb-coop2-h .mb-eyebrow:before{display:none}   /* 26.11: znak 30 lat i napisy obok siebie, wyśrodkowane; nadtytuł w zieleni LM */.mb-30{width:210px;flex:none}.mb-30 svg{width:100%;height:auto;display:block}.mb-stats.mb-stats3{grid-template-columns:repeat(3,1fr)}
+.mb-coop2-h{display:flex;align-items:center;justify-content:space-between;gap:24px}.mb-coop2-h{flex-direction:row-reverse;justify-content:center;gap:40px}.mb-coop2-h>div:first-child{text-align:left}.mb-coop2 .mb-coop2-h .mb-eyebrow{color:var(--siec)}.mb-coop2-h .mb-eyebrow:before{display:none}   /* 26.11: znak 30 lat i napisy obok siebie, wyśrodkowane; nadtytuł w zieleni LM */.mb-30{width:210px;flex:none}.mb-30 svg{width:100%;height:auto;display:block}.mb-stats.mb-stats3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:760px){.mb-30{width:104px;height:104px}.mb-stats.mb-stats3{grid-template-columns:1fr}.mb-stats.mb-stats3 div{border-right:0}}
 .hnews-box .hnews-bs .hnew-bs{grid-column:span 2}.hnews-box .hnews-bs .hnew-bs .hcat-txt b{font-size:32px}.hnew-tag.hnew-tag-bs{background:#B8902F;color:#fff}
 @media (max-width:760px){.hnews-box .hnews-bs .hnew-bs{grid-column:span 1}}
 /* 26.11: paralaksa zdjęcia w hero — warstwa wyższa o 15%, przesuwana wolniej niż strona (bez background-attachment:fixed — nie działa na iOS) */
 .mb-hero{overflow:hidden}.mb-hero-bg{position:absolute;left:0;right:0;top:-15%;height:130%;background:#222 url(../v2/hero.jpg) center 30%/cover no-repeat;will-change:transform;z-index:0}.mb-hero:before{z-index:1}.mb-hero .mb-nav{z-index:3}
 </style>
-<script src="../assets/staty.js?v=20261126k" defer></script>
+<script src="../assets/staty.js?v=20261201c" defer></script>
 <style>.i18n-wait body{visibility:hidden}</style>
-<script src="../assets/i18n-ro.js?v=20261201a"></script>
-<script src="../assets/i18n.js?v=20261201a"></script>
+<script src="../assets/i18n-ro.js?v=20261202a"></script>
+<script src="../assets/i18n.js?v=20261202a"></script>
 </head>
 <body class="mbx">
 
@@ -171,7 +172,7 @@ body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-ko
     <div class="mb-float">
       <div class="mb-k"><span class="mb-sq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Znajdź produkt po numerze ref.&nbsp;LM</div>
       <p>Wpisz nr ref. LM, kod EAN albo wymiar brodzika — od razu zobaczysz komplet plików.</p>
-      <form class="mb-inp" action="podstrony.html" onsubmit="var v=this.q.value.trim();location.href='podstrony.html#/katalog'+(v?'?q='+encodeURIComponent(v):'');return false"><input name="q" type="search" placeholder="np. 89189407, EAN lub 90 × 120" aria-label="Szukaj po nr ref. LM, kodzie EAN lub wymiarze" autocomplete="off"><button class="mb-szukaj" type="submit">Szukaj</button></form>
+      <form class="mb-inp" action="podstrony.html" onsubmit="var v=this.q.value.trim();location.href='podstrony.html#/katalog'+(v?'?q='+encodeURIComponent(v):'');return false"><input name="q" type="search" placeholder="np. 89189407, EAN lub 90 × 120" aria-label="Szukaj po nr ref. LM, kodzie EAN lub wymiarze" inputmode="search" enterkeyhint="search" autocomplete="off"><button class="mb-szukaj" type="submit">Szukaj</button></form>
       <div class="mb-mini"><span>DWG</span><span>3D · GLB/OBJ</span><span>Karta PDF</span></div>
     </div>
   </div>
@@ -183,7 +184,7 @@ body,body .home{--brand:#78BE20;--brand-ink:#4E8A12;--brand-tint:#EEF6E4}#sek-ko
   <div class="mb-eyebrow">30 lat współpracy z Leroy Merlin</div>
   <h2 class="mb-h">Razem od 1997 roku</h2>
   </div>
-  <div class="mb-30" role="img" aria-label="30 lat współpracy Schedpol i Leroy Merlin"><svg viewBox="0 0 270 146" aria-hidden="true"><text x="2" y="134" font-family="Inter,sans-serif" font-weight="800" font-size="156" letter-spacing="-12" fill="#2B2B2B">30</text><path d="M112 100 L150 86 L150 118 L112 132 Z" fill="#4E8A12"/><path d="M150 86 L166 96 L150 118 Z" fill="#3D6E0E"/><path d="M166 96 L262 60 L248 82 L268 98 L150 142 L150 118 Z" fill="#78BE20"/><text class="z30-r" transform="translate(174 128) rotate(-20.6)" font-family="Inter,sans-serif" font-weight="800" font-size="19" letter-spacing="1.6" fill="#fff">DE ANI</text></svg></div>
+  <div class="mb-30" role="img" aria-label="30 lat współpracy Schedpol i Leroy Merlin"><svg viewBox="0 0 270 146" aria-hidden="true"><text x="2" y="134" font-family="Inter,sans-serif" font-weight="800" font-size="156" letter-spacing="-12" fill="#2B2B2B">30</text><path d="M112 100 L150 86 L150 118 L112 132 Z" style="fill:var(--siec-ciemny)"/><path d="M150 86 L166 96 L150 118 Z" fill="#3D6E0E"/><path d="M166 96 L262 60 L248 82 L268 98 L150 142 L150 118 Z" style="fill:var(--siec)"/><text class="z30-r" transform="translate(174 128) rotate(-20.6)" font-family="Inter,sans-serif" font-weight="800" font-size="19" letter-spacing="1.6" fill="#fff">DE ANI</text></svg></div>
   </div>
   <div class="mb-stats mb-stats3">
     <div><b>99,53%</b><span>kompletność dostaw w 2025 r.</span></div>
