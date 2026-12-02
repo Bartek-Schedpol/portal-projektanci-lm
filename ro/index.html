@@ -139,6 +139,7 @@ body,body .home{--brand:var(--siec);--brand-ink:var(--siec-ciemny);--brand-tint:
 .hnews-box .hnews-bs .hnew-bs{grid-column:span 2}.hnews-box .hnews-bs .hnew-bs .hcat-txt b{font-size:32px}.hnew-tag.hnew-tag-bs{background:#B8902F;color:#fff}
 @media (max-width:760px){.hnews-box .hnews-bs .hnew-bs{grid-column:span 1}}
 /* 26.11: paralaksa zdjęcia w hero — warstwa wyższa o 15%, przesuwana wolniej niż strona (bez background-attachment:fixed — nie działa na iOS) */
+.mb-nav,body .mb-hero .mb-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:transparent;transition:background-color .25s}body .mb-hero .mb-nav.is-scrolled{background:#141414;border-bottom-color:rgba(255,255,255,.08)}.mb-hero{padding-top:79px}html{scroll-padding-top:79px}   /* 02.12: pasek przypięty jak na podstronach */
 .mb-hero{overflow:hidden}.mb-hero-bg{position:absolute;left:0;right:0;top:-15%;height:130%;background:#222 url(../v2/hero.jpg) center 30%/cover no-repeat;will-change:transform;z-index:0}.mb-hero:before{z-index:1}.mb-hero .mb-nav{z-index:3}
 </style>
 <script src="../assets/staty.js?v=20261201c" defer></script>
@@ -307,6 +308,7 @@ document.querySelectorAll('.mb-bk').forEach(function(r){
  r.addEventListener('mouseenter',function(){map.classList.add('is-hov');map.querySelectorAll('path').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-r')===r.getAttribute('data-r'));});});
  r.addEventListener('mouseleave',function(){map.classList.remove('is-hov');});});})();
 </script>
+<script>/* 02.12: pasek menu przypięty u góry — nad zdjęciem przezroczysty, po przewinięciu czarny (jak na podstronach) */(function(){var n=document.querySelector('.mb-nav');if(!n)return;function f(){n.classList.toggle('is-scrolled',(window.pageYOffset||0)>4);}addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>/* menu na telefonie (27.11) */(function(){var b=document.querySelector(".mb-burger"),m=document.getElementById("mbMenu");if(!b||!m)return;function t(o){m.classList.toggle("is-open",o);b.classList.toggle("is-open",o);b.setAttribute("aria-expanded",String(o));}b.addEventListener("click",function(e){e.stopPropagation();t(!m.classList.contains("is-open"));});m.addEventListener("click",function(e){if(e.target.closest("a"))t(false);});document.addEventListener("click",function(e){if(m.classList.contains("is-open")&&!m.contains(e.target))t(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false);});})();</script>
 <script>/* paralaksa hero (26.11) */(function(){var h=document.querySelector(".mb-hero"),b=h&&h.querySelector(".mb-hero-bg");if(!b||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var q=0;function f(){q=0;var y=window.pageYOffset||0,hh=h.offsetHeight;if(y>hh*1.2)return;b.style.transform="translate3d(0,"+Math.round(y*0.35)+"px,0)";}addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(f);}},{passive:true});f();})();</script>
 </body>
