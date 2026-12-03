@@ -105,6 +105,8 @@ Pełny ekran | Full screen | Ecran complet
 Model 3D na pełnym ekranie | 3D model in full screen | Model 3D pe tot ecranul
 Kolor | Colour | Culoare
 Wymiar | Size | Dimensiune
+Głębokość | Depth | Adâncime
+2% spadu | 2% slope | pantă 2%
 Kształt | Shape | Formă
 Seria | Series | Serie
 Marka | Brand | Marcă

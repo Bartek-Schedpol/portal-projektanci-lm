@@ -97,6 +97,8 @@ window.I18N = {
 "Model 3D na pełnym ekranie": "Model 3D pe tot ecranul",
 "Kolor": "Culoare",
 "Wymiar": "Dimensiune",
+"Głębokość": "Adâncime",
+"2% spadu": "pantă 2%",
 "Kształt": "Formă",
 "Seria": "Serie",
 "Marka": "Marcă",

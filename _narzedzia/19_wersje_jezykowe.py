@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import siec as _siec
 JEZYKI = _siec.jezyki_obce(_siec.wczytaj())
-V = '20261202a'
+V = '20261203a'
 PAGES = ['index.html', 'podstrony.html']
 HIDE = '<style>.i18n-wait body{visibility:hidden}</style>'   # bez „mignięcia” polskiego tekstu przed tłumaczeniem
 

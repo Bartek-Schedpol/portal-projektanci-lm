@@ -32,7 +32,8 @@ for r in rows[1:]:
 dj = io.open(os.path.join(A, 'data.js'), encoding='utf-8').read()
 P = {p['ref']: p for p in json.loads(dj[dj.index('window.SP = ') + 12:dj.index(';\n\n/* ---- pomocnicze')])['products']}
 
-REMOVE = sorted(r for r in P if r not in LM)
+REMOVE_RECZNIE = ['44550730']   # 03.12.2026: brodzik Corrina usunięty z portalu (decyzja użytkownika)
+REMOVE = sorted(set(r for r in P if r not in LM) | set(REMOVE_RECZNIE))
 LMDATA = {r: {'g': d.get('Gama', ''), 'ean': d.get('GTIN (EAN)', ''), 'sup': d.get('Referencja Dostawcy', '')} for r, d in LM.items()}
 
 # ---------- UNITY: obrazy ----------
@@ -133,8 +134,9 @@ js = '''/* Wygenerowano (_narzedzia/21_aktualizacja_lm.py) — aktualizacja wg e
    Warstwa po data.js, lm.js, packshoty.js, rysunki.js, dokumenty.js, modele3d.js: gama/EAN/kod dostawcy wg eksportu (nowa gama „M”),
    usunięte indeksy spoza eksportu, nowy Ipsilon 160×90 biały kamień, nowa seria UNITY (odpływ liniowy pod winyl). */
 (function (SP) {
-  var REMOVE = %s, LMD = %s, NEWP = %s, IMG = %s, EXTRA = %s, SERIES = %s, RYSU = %s;
+  var SKIP_FAM = ["Corrina"], REMOVE = %s, LMD = %s, NEWP = %s, IMG = %s, EXTRA = %s, SERIES = %s, RYSU = %s;
   SP.products = SP.products.filter(function (p) { return REMOVE.indexOf(p.ref) === -1; });
+  SP.series = SP.series.filter(function (s) { return SKIP_FAM.indexOf(s.fam) === -1; });   /* 03.12.2026: seria Corrina usunięta z portalu */
   Object.keys(IMG).forEach(function (k) { SP.img[k] = IMG[k]; });
   if (!SP.serie('Unity')) { var hi = SP.series.findIndex(function (s) { return s.fam === 'Harmony'; }); SP.series.splice(hi + 1, 0, SERIES); }
   NEWP.forEach(function (p) { if (!SP.byRef(p.ref)) SP.products.push(p); });

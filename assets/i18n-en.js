@@ -97,6 +97,8 @@ window.I18N = {
 "Model 3D na pełnym ekranie": "3D model in full screen",
 "Kolor": "Colour",
 "Wymiar": "Size",
+"Głębokość": "Depth",
+"2% spadu": "2% slope",
 "Kształt": "Shape",
 "Seria": "Series",
 "Marka": "Brand",

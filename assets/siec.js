@@ -14,7 +14,7 @@ window.SIEC = /*JSON*/{
   "kolor": { "glowny": "#78BE20", "hover": "#6AAA1B", "ciemny": "#4E8A12", "jasny": "#EEF6E4", "naCiemnym": "#B9DD8E" },
   "logo": { "plik": "assets/znaki/leroy-merlin.svg", "szer": 79, "wys": 48 },
   "klucz": { "typ": "ref", "cyfry": 8, "przyklad": "89189406" },
-  "pliki": { "kartaPrefiks": "Karta-produktu_LM", "wersjaKart": "20261203a", "wersjaCad": "20261203a" },
+  "pliki": { "kartaPrefiks": "Karta-produktu_LM", "wersjaKart": "20261203b", "wersjaCad": "20261203a" },
   "gama": {
     "etykieta": "Gama LM",
     "flaga": "Gama Leroy Merlin wg eksportu referencji z 26.11.2026",

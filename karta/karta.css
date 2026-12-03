@@ -68,7 +68,7 @@ img.is-mult { mix-blend-mode: multiply; }
 .rb-k { display: block; font-weight: 300; font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
 .rb-n { display: block; margin-top: 1mm; font-weight: 700; font-size: 23pt; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .rb-g { display: block; margin-top: 1.4mm; font-weight: 300; font-size: 7.3pt; opacity: .85; }
-.params div { display: grid; grid-template-columns: 23mm 1fr; gap: 2mm; padding: 1.15mm 0; border-bottom: .2mm solid var(--row); }
+.params div { display: grid; grid-template-columns: 23mm 1fr; gap: 2mm; padding: .8mm 0;   /* 03.12.2026: było 1.15 — miejsce na wiersz Głębokość */ border-bottom: .2mm solid var(--row); }
 .params div:first-child { border-top: .2mm solid var(--row); }
 .params dt { font-weight: 300; font-size: 6.1pt; letter-spacing: .1em; text-transform: uppercase; color: var(--lab); padding-top: .4mm; }
 .params dd { font-weight: 700; font-size: 8.2pt; line-height: 1.25; }

@@ -97,6 +97,7 @@
       ['Seria', esc(p.s)],
       p.shape ? ['Kształt', esc(cap(p.shape))] : null,
       SP.dims(p) ? ['Wymiar', '<span class="num">' + esc(variant(p)) + '</span>'] : null,
+      p.gl ? ['Głębokość', '<span class="num">' + esc(p.gl) + '</span>'] : null,   // 03.12.2026
       p.ver ? ['Wersja', esc(p.ver.charAt(0).toUpperCase() + p.ver.slice(1)) + (/LED/.test(p.ver) ? ' — wnęka przy posadzce na stopy i taśmę LED' : ' — panele do samej posadzki')] : null,
       p.c ? ['Kolor', dot(p.hx) + esc(cap(p.c)) + (p.ce || p.ral ? ' <small>' + esc([p.ce, p.ral].filter(Boolean).join(' · ')) + '</small>' : '')] : null,
       tech ? ['Technologia', esc(tech)] : null,

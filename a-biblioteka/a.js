@@ -1314,6 +1314,7 @@
       ['Seria', '<a class="link" style="font-size:inherit;color:inherit" href="' + H('katalog', { seria: p.fam }) + '">' + esc(p.s) + ' ' + ic('arrow-right', 13) + '</a>'],
       p.shape ? ['Kształt', esc(cap(p.shape))] : null,
       SP.dims(p) ? ['Wymiar', '<span class="mono">' + esc(dimsTxt(p)) + '</span>' + (R.wymiarUwaga && R.wymiarUwaga(p) ? ' <small>' + R.wymiarUwaga(p) + '</small>' : '')] : null,
+      p.gl ? ['Głębokość', '<span class="mono">' + esc(p.gl) + '</span>'] : null,   // 03.12.2026: z rysunku technicznego (assets/glebokosc.js)
       p.ver ? ['Wersja', esc(cap(p.ver)) + ' <small>' + (/LED/.test(p.ver) ? 'wnęka przy posadzce — miejsce na stopy i taśmę LED' : 'panele do samej posadzki, bez wnęki') + '</small>'] : null,
       p.c ? ['Kolor', dot(p.hx, 'lg') + esc(cap(p.c)) + (p.ce || p.ral ? ' <small>' + esc([p.ce, p.ral].filter(Boolean).join(' · ')) + '</small>' : '')] : null,
       tech ? ['Technologia', esc(tech)] : null,
