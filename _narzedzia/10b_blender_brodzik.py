@@ -380,7 +380,37 @@ for key, J in jobs.items():
                 def cyl(b, x, y, z0, z1, r0, r1, seg=32):
                     bmesh.ops.create_cone(b, cap_ends=True, segments=seg, radius1=r0, radius2=r1, depth=z1 - z0,
                                           matrix=mathutils.Matrix.Translation((x, y, (z0 + z1) / 2)))
-                if fam == 'Comfo' and zc is not None and zc > 3:
+                xs_, ys_ = [q[0] for q in H], [q[1] for q in H]
+                bw_, bh_ = max(xs_) - min(xs_), max(ys_) - min(ys_)
+                if fam == 'Comfo' and abs(bw_ - bh_) > 5:
+                    # 03.12.2026 (użytkownik): Comfo PROSTOKĄTNY ma wyjątkowo 4 stopy regulowane, rozstawione pod brodzikiem
+                    # na planie prostokąta (ok. 44 % × 34 % wymiaru, wokół środka); stopa, której wypadłoby blisko odpływu,
+                    # — wtedy cały prostokąt zmniejszony (min. 13 cm od osi otworu). Kwadratowe i półokrągłe — jedna stopa pośrodku.
+                    bx_, by_ = (max(xs_) + min(xs_)) / 2, (max(ys_) + min(ys_)) / 2
+                    lb, mb_ = bmesh.new(), bmesh.new()
+                    nst = 0
+                    ks_ = 1.0                                                        # cały prostokąt mniejszy, gdy stopa za blisko odpływu
+                    while ks_ > 0.5 and min((Vector((bx_ + sx_ * 0.22 * bw_ * ks_, by_ + sy_ * 0.17 * bh_ * ks_)) - dpos).length
+                                            for sx_ in (-1, 1) for sy_ in (-1, 1)) < 13:
+                        ks_ -= 0.05
+                    for sx_, sy_ in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                        fx, fy = bx_ + sx_ * 0.22 * bw_ * ks_, by_ + sy_ * 0.17 * bh_ * ks_
+                        zf = zup(fx, fy)
+                        if zf is None or zf <= 3: continue
+                        zt = zf - 0.12
+                        cyl(lb, fx, fy, zt - 0.45, zt, 5.0, 5.0, 40)                   # talerz
+                        cyl(lb, fx, fy, zt - 1.6, zt - 0.45, 2.0, 3.2)                 # stożek pod talerzem
+                        cyl(lb, fx, fy, 0.55 * zt, zt - 1.6, 1.7, 1.7)                 # górna tuleja
+                        cyl(lb, fx, fy, 1.3, 0.45 * zt, 2.1, 1.6)                      # korpus dolny
+                        cyl(lb, fx, fy, 0.0, 1.3, 3.6, 3.6, 40)                        # podstawa z kołnierzem
+                        cyl(mb_, fx, fy, 0.45 * zt, 0.55 * zt, 2.3, 2.3, 6)           # nakrętka regulacji
+                        for k in range(4):
+                            a = math.pi / 4 + k * math.pi / 2
+                            cyl(mb_, fx + 3.6 * math.cos(a), fy + 3.6 * math.sin(a), zt - 0.45 - 0.01, zt - 0.2, 0.35, 0.35, 12)
+                        nst += 1
+                    parts += [(lb, 'stopa_comfo', [mats['plastik']]), (mb_, 'stopa_comfo_metal', [mats['metal']])]
+                    log.append('Comfo prostokątny: %d stopy regulowane na planie prostokąta' % nst)
+                elif fam == 'Comfo' and zc is not None and zc > 3:
                     # 25.11.2026 (zdjęcie od użytkownika): jedna regulowana stopa pośrodku — talerz Ø10 cm z 4 wkrętami,
                     # korpus stożkowy z nakrętką regulacji, podstawa z kołnierzem; sięga od spodu skorupy do posadzki.
                     zt = zc - 0.12
