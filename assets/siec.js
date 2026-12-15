@@ -114,11 +114,12 @@ window.SIEC = /*JSON*/{
   "podmianyHtml": [],
   "publikacja": {
     "repo": "Bartek-Schedpol/portal-projektanci-lm",
-    "url": "https://bartek-schedpol.github.io/portal-projektanci-lm/",
+    "url": "https://projektanci.schedpol.pl/leroy-merlin/",
+    "domena": "",
     "klon": "../github-portal-lm",
     "tytul": "Strefa projektanta Schedpol × Leroy Merlin"
   },
-  "statystyki": { "umami": "df4ffe92-0510-43c8-8db9-a02e0fff826a", "host": "bartek-schedpol.github.io", "prefiks": "", "portal": "" },
+  "statystyki": { "umami": "df4ffe92-0510-43c8-8db9-a02e0fff826a", "host": "bartek-schedpol.github.io|projektanci.schedpol.pl", "prefiks": "/leroy-merlin", "portal": "leroy-merlin" },
   "podglad": { "nazwa": "portal-lm-makiety", "port": 8766 }
 }/*/JSON*/;
 
@@ -129,6 +130,17 @@ window.SIEC = /*JSON*/{
   r.setProperty('--siec-jasny', k.jasny); r.setProperty('--siec-na-ciemnym', k.naCiemnym);
   var me = document.currentScript && document.currentScript.src;
   if (me) r.setProperty('--siec-logo', 'url("' + new URL('../' + S.logo.plik, me).href + '")');   // siec.js leży w assets/
+})(window.SIEC);
+
+/* 15.12.2026: nazwa sieci na końcu tytułu karty przeglądarki (zakładki, skróty na pulpicie), np. „… - Leroy Merlin”.
+   Tytuł ustawiają strona i silnik (a.js, karta.js); i18n.js tłumaczy część przed dopiskiem. */
+(function (S) {
+  var SUF = ' - ' + S.nazwa;
+  window.SIEC_SUF = SUF;
+  function fix() { var t = document.title; if (t && t.slice(-SUF.length) !== SUF) document.title = t + SUF; }
+  fix();
+  var el = document.querySelector('title');
+  if (el && window.MutationObserver) new MutationObserver(fix).observe(el, { childList: true, characterData: true, subtree: true });
 })(window.SIEC);
 
 /* reguły asortymentu sieci — logika zależna od serii (wywołuje ją silnik: a.js i karta.js). Funkcje zwracają wartość „pustą”,

@@ -4,7 +4,7 @@ Portal Schedpol dla architektów i projektantów sieci Leroy Merlin: wyszukiwark
 karta produktu z plikami do pobrania (packshoty, rysunki, modele 3D, karty produktów PDF, instrukcje, karty gwarancyjne),
 Centrum plików z paczkami serii oraz Akademia (filmy i materiały).
 
-**Adres:** https://bartek-schedpol.github.io/portal-projektanci-lm/
+**Adres:** https://projektanci.schedpol.pl/leroy-merlin/
 
 > Ceny i dostępność produktów: w systemie sklepu sieci. Zdjęcia aranżacyjne są wizualizacjami poglądowymi.
 

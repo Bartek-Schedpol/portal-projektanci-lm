@@ -94,7 +94,6 @@ def root_pl():
             if lang_detect():
                 t = t.replace("</title>", "</title>\n" + lang_detect(), 1)
         io.open(os.path.join(DST, f), "w", encoding="utf-8", newline="").write(t)
-        io.open(os.path.join(DST, "v2", f), "w", encoding="utf-8", newline="\n").write(STUB % (f, f, f))
     a = os.path.join(DST, "a-biblioteka", "index.html")      # przekierowanie V1 → V2 (tylko portal LM)
     if not os.path.exists(a):
         return
@@ -126,8 +125,14 @@ def main():
     if os.path.exists(a):
         io.open(a, "w", encoding="utf-8", newline="").write(s)
     root_pl()                                           # 26.11.2026: PL w katalogu głównym (bez v2/ w adresie)
+    shutil.rmtree(os.path.join(DST, "v2"), ignore_errors=True)   # 15.12.2026: bez v2/ na serwerze — PL w katalogu głównym, zdjęcia hero w assets/img
     io.open(os.path.join(DST, "README.md"), "w", encoding="utf-8", newline="\n").write(README.format(tytul=S["publikacja"]["tytul"], nazwa=S["nazwa"], url=S["publikacja"]["url"], port=S["podglad"]["port"],
                                                                                    obce=", ".join("`%s/`" % j for j in OBCE) or "—"))
+    cname = os.path.join(DST, "CNAME")                  # 14.12.2026: własna domena z siec.js → publikacja.domena (pusta = adres github.io)
+    if S["publikacja"].get("domena"):
+        io.open(cname, "w", encoding="utf-8", newline="\n").write(S["publikacja"]["domena"] + "\n")
+    elif os.path.exists(cname):
+        os.remove(cname)
     io.open(os.path.join(DST, ".nojekyll"), "w").write("")
     io.open(os.path.join(DST, ".gitignore"), "w", encoding="utf-8").write("__pycache__/\n*.tmp\nThumbs.db\n")
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(DST) if ".git" not in r for f in fs)

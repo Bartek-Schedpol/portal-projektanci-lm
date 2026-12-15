@@ -8,10 +8,10 @@
 (function(){try{if(localStorage.getItem('sp-lang'))return;}catch(e){return;}var l=(navigator.language||'pl').toLowerCase();
 if(l.indexOf('pl')===0)return;location.replace((l.indexOf('ro')===0?'ro':'en')+'/index.html'+location.hash);})();</script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="data:,">
+<link rel="icon" href="assets/img/favicon-32.png?v=20261215a" sizes="32x32"><link rel="icon" href="assets/img/favicon.svg?v=20261215a" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261215a">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="a-biblioteka/a.css">
-<script src="assets/siec.js?v=20261203b"></script>   <!-- ustawienia sieci: nazwa, kolory, logo, teksty (silnik portalu) -->
+<script src="assets/siec.js?v=20261215b"></script>   <!-- ustawienia sieci: nazwa, kolory, logo, teksty (silnik portalu) -->
 <style>
 :root{--brand:var(--siec);--brand-ink:var(--siec-ciemny);--brand-tint:var(--siec-jasny);--lm:var(--siec);--ink:#141414;--mut:#5C5F66;--line:#E6E6E3;--dark:#151515;--tile:#F4F3F0}
 body,body .home{--brand:var(--siec);--brand-ink:var(--siec-ciemny);--brand-tint:var(--siec-jasny)}#sek-kontakt{--brand:#943330;--brand-ink:#7A2623;--brand-tint:#F6ECEB}   /* 27.11: Start w zieleni LM, sekcja Kontakt zostaje w czerwieni Schedpol */
@@ -22,7 +22,7 @@ body,body .home{--brand:var(--siec);--brand-ink:var(--siec-ciemny);--brand-tint:
 .mb-top{background:#0E0E0E;color:#C9C9C9;font-size:12.5px}.mb-top .mb-wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
 .mb-top span{display:inline-flex;align-items:center;gap:8px;margin-right:22px}.mb-top i{width:6px;height:6px;border-radius:50%;background:var(--lm);display:inline-block}
 /* hero */
-.mb-hero{position:relative;min-height:640px;color:#fff;background:#222 url(v2/hero.jpg) center 30%/cover no-repeat}
+.mb-hero{position:relative;min-height:640px;color:#fff;background:#222 url(assets/img/hero.jpg) center 30%/cover no-repeat}
 .mb-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.70) 42%,rgba(10,10,10,.15) 75%,rgba(10,10,10,.05) 100%)}
 .mb-nav{position:relative;z-index:2;border-bottom:1px solid rgba(255,255,255,.14)}.mb-nav .mb-wrap{display:flex;align-items:center;height:78px;gap:36px}
 .mb-nav img{height:30px}.mb-nav ul{display:flex;gap:30px;list-style:none;margin:0 0 0 auto;padding:0;font-size:16.5px;font-weight:500}.mb-nav ul a{display:inline-block;padding:10px 0}   /* 26.11: większe napisy i pola dotyku (tablet) */
@@ -142,10 +142,10 @@ body,body .home{--brand:var(--siec);--brand-ink:var(--siec-ciemny);--brand-tint:
 @media (max-width:760px){.hnews-box .hnews-bs .hnew-bs{grid-column:span 1}}
 /* 26.11: paralaksa zdjęcia w hero — warstwa wyższa o 15%, przesuwana wolniej niż strona (bez background-attachment:fixed — nie działa na iOS) */
 .mb-nav,body .mb-hero .mb-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:transparent;transition:background-color .25s}body .mb-hero .mb-nav.is-scrolled{background:#141414;border-bottom-color:rgba(255,255,255,.08)}.mb-hero{padding-top:79px}html{scroll-padding-top:79px}   /* 02.12: pasek przypięty jak na podstronach */
-.mb-hero{overflow:hidden}.mb-hero-bg{position:absolute;left:0;right:0;top:-15%;height:130%;background:#222 url(v2/hero.jpg) center 30%/cover no-repeat;will-change:transform;z-index:0}.mb-hero:before{z-index:1}.mb-hero .mb-nav{z-index:3}
+.mb-hero{overflow:hidden}.mb-hero-bg{position:absolute;left:0;right:0;top:-15%;height:130%;background:#222 url(assets/img/hero.jpg) center 30%/cover no-repeat;will-change:transform;z-index:0}.mb-hero:before{z-index:1}.mb-hero .mb-nav{z-index:3}
 </style>
-<script src="assets/staty.js?v=20261201c" defer></script>
-<script src="assets/i18n.js?v=20261203a" defer></script>
+<script src="assets/staty.js?v=20261215a" defer></script>
+<script src="assets/i18n.js?v=20261215a" defer></script>
 </head>
 <body class="mbx">
 

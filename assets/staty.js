@@ -5,16 +5,16 @@
 (function () {
   var CFG = (window.SIEC && window.SIEC.statystyki) || {};   // ustawienia sieci (assets/siec.js → statystyki)
   var WEBSITE_ID = CFG.umami || '';                      // Website ID z Umami; pusty = statystyki wyłączone
-  var HOST = CFG.host || '';                             // zliczamy tylko stronę publiczną (nie podgląd lokalny)
+  var HOSTY = (CFG.host || '').split('|');               // zliczamy tylko stronę publiczną (nie podgląd lokalny); kilka adresów rozdzielonych „|” (14.12: własna domena)
   var PREF = CFG.prefiks || '', PORTAL = CFG.portal || '';   // wspólne konto Umami dla kilku sieci: przedrostek adresów i znacznik portalu
-  if (!WEBSITE_ID || location.hostname !== HOST) return;
+  if (!WEBSITE_ID || HOSTY.indexOf(location.hostname) === -1) return;
 
   var s = document.createElement('script');
   s.defer = true;
   s.src = 'https://cloud.umami.is/script.js';
   s.setAttribute('data-website-id', WEBSITE_ID);
   s.setAttribute('data-auto-track', 'false');            // odsłony wysyłamy sami — portal ma podstrony na „#/”
-  s.setAttribute('data-domains', HOST);
+  s.setAttribute('data-domains', HOSTY.join(','));   // Umami: lista domen po przecinku
   document.head.appendChild(s);
 
   var queue = [];
@@ -23,11 +23,11 @@
 
   /* czytelny adres odsłony: /v2/start, /v2/katalog, /v2/produkt/89189407, /v1/akademia … */
   function pageUrl() {
-    var lm = location.pathname.match(/\/(v2|en|ro)\//), ver = lm ? lm[1] : (/v1\.html/.test(location.pathname) ? 'v1' : 'v2');   // 26.11: PL w katalogu głównym liczona jako v2   // 25.11: także /en/ i /ro/
+    var lm = location.pathname.match(/\/(v2|en|ro)\//), ver = lm ? lm[1] : (/v1\.html/.test(location.pathname) ? 'v1' : 'v2'); ver = ver === 'v2' ? '' : '/' + ver;   // 15.12: PL bez „/v2” w statystykach   // 26.11: PL w katalogu głównym liczona jako v2   // 25.11: także /en/ i /ro/
     var h = location.hash || '', m = h.match(/^#\/([a-z]+)/), scr = m ? m[1] : 'start';
     if (/podstrony\.html/.test(location.pathname) && !m) scr = 'katalog';
     var ref = (h.match(/ref=([0-9A-Za-z]+)/) || [])[1];
-    return PREF + '/' + ver + '/' + scr + (scr === 'produkt' && ref ? '/' + ref : '');
+    return PREF + ver + '/' + scr + (scr === 'produkt' && ref ? '/' + ref : '');
   }
   var last = '';
   function pageview() {

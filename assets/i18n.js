@@ -14,7 +14,7 @@
 
   /* ---------- przełącznik ---------- */
   /* 26.11: wersja PL na stronie publicznej leży w katalogu głównym (bez „v2/” w adresie), lokalnie w v2/ */
-  var PLDIR = /github\.io$/.test(location.hostname) ? '' : 'v2';
+  var PLDIR = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'v2' : '';   // 14.12: publicznie = każdy adres poza podglądem lokalnym (github.io i własna domena)
   function hrefFor(k) {
     var L = LANGS.filter(function (x) { return x.k === k; })[0], dir = k === 'pl' ? PLDIR : L.dir;
     var m = location.pathname.match(new RegExp('^(.*?\/)(?:(?:' + LANGS.map(function (l) { return l.dir; }).join('|') + ')\/)?([^\/]*)$')) || ['', '/', ''];
@@ -157,7 +157,10 @@
       }
     }
   }
-  function title() { var t = tr(document.title); if (t !== document.title) document.title = t; }
+  function title() {   // 15.12: dopisek sieci („ - Leroy Merlin”, assets/siec.js) zostaje bez tłumaczenia
+    var SUF = window.SIEC_SUF || '', cur = document.title, base = SUF && cur.slice(-SUF.length) === SUF ? cur.slice(0, -SUF.length) : cur;
+    var t = tr(base) + SUF; if (t !== cur) document.title = t;
+  }
   var mo = new MutationObserver(function (list) {
     for (var i = 0; i < list.length; i++) {
       var m = list[i];
