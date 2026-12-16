@@ -16,7 +16,7 @@ window.SP.videos = [
   { id: '7ZoJDkV-WTA', t: 'Brodziki kompozytowe do nowoczesnych łazienek | SCHEDPOL® | Stabilsound Plus®', kind: 'Prezentacja · technologia Stabilsound Plus', g: 'brodziki', y: 2021 },
   /* Ipsilon (brodziki standardowe Sensea): film z karty produktu leroymerlin.pl (Brightcove LM, oznaczony przez LM jako treść wygenerowana przez AI) */
   { id: 'bc-6375481871112', bc: ['5588818558001', '6375481871112'], poster: 'https://cf-images.eu-west-1.prod.boltdns.net/v1/jit/5588818558001/81dbde50-c3ee-4086-b3bf-040a462b9883/main/1280x720/1m47s114ms/match/image.jpg',
-    t: 'Brodzik Sensea Ipsilon — montaż', kind: 'Montaż · treść wygenerowana przez AI', ai: 1, g: 'brodziki', y: 2026, fams: ['Ipsilon'] },
+    t: 'Brodzik Sensea Ipsilon — montaż', kind: 'Montaż · treść wygenerowana przez AI', ai: 1, g: 'brodziki', y: 2026, fams: ['Ipsilon', 'Nogi Ipsilon'] },
   /* Frigo i Balans: filmy „Zysk produktu” z kart leroymerlin.pl (Brightcove LM, 92529785 / 92527638) — dodane na wyraźne polecenie użytkownika 16.12.2026
      mimo uwag EmpCo (Antibac, „antyalergiczne”, grzyby/pleśń, „100% stabilności”, ikona liścia, „10 lat gwarancji” bez zakresu) — decyzja użytkownika */
   { id: 'bc-6386789896112', bc: ['5588818558001', '6386789896112'], poster: 'https://cf-images.eu-west-1.prod.boltdns.net/v1/jit/5588818558001/e78ac382-4477-4f37-8135-be5985faa8a2/main/1280x720/1m8s510ms/match/image.jpg',
