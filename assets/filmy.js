@@ -17,6 +17,12 @@ window.SP.videos = [
   /* Ipsilon (brodziki standardowe Sensea): film z karty produktu leroymerlin.pl (Brightcove LM, oznaczony przez LM jako treść wygenerowana przez AI) */
   { id: 'bc-6375481871112', bc: ['5588818558001', '6375481871112'], poster: 'https://cf-images.eu-west-1.prod.boltdns.net/v1/jit/5588818558001/81dbde50-c3ee-4086-b3bf-040a462b9883/main/1280x720/1m47s114ms/match/image.jpg',
     t: 'Brodzik Sensea Ipsilon — montaż', kind: 'Montaż · treść wygenerowana przez AI', ai: 1, g: 'brodziki', y: 2026, fams: ['Ipsilon'] },
+  /* Frigo i Balans: filmy „Zysk produktu” z kart leroymerlin.pl (Brightcove LM, 92529785 / 92527638) — dodane na wyraźne polecenie użytkownika 16.12.2026
+     mimo uwag EmpCo (Antibac, „antyalergiczne”, grzyby/pleśń, „100% stabilności”, ikona liścia, „10 lat gwarancji” bez zakresu) — decyzja użytkownika */
+  { id: 'bc-6386789896112', bc: ['5588818558001', '6386789896112'], poster: 'https://cf-images.eu-west-1.prod.boltdns.net/v1/jit/5588818558001/e78ac382-4477-4f37-8135-be5985faa8a2/main/1280x720/1m8s510ms/match/image.jpg',
+    t: 'Brodzik Sensea Frigo — zalety produktu', kind: 'Prezentacja · technologia Stabilsafe', g: 'brodziki', y: 2025, fams: ['Frigo'] },
+  { id: 'bc-6387409812112', bc: ['5588818558001', '6387409812112'], poster: 'https://cf-images.eu-west-1.prod.boltdns.net/v1/jit/5588818558001/10914067-7d5f-44af-814b-dfc386d24879/main/1280x720/1m26s146ms/match/image.jpg',
+    t: 'Brodzik Schedpol Balans — zalety produktu', kind: 'Prezentacja · technologia Stabilsafe', g: 'brodziki', y: 2025, fams: ['Balans'] },
   { id: 'IJ9kaWSjZfI', t: 'Najazd do brodzików podpłytkowych przeznaczony do zabudowy płytkami - montaż', kind: 'Montaż', g: 'brodziki', y: 2026, fams: ['Najazd'] },
   { id: 'MroB--d6IdE', t: 'Montaż odpływu liniowego Schedpol bezkołnierzowego w podłodze – krok po kroku', kind: 'Montaż', g: 'odplywy', y: 2026, cats: ['odpływ liniowy'] },
   { id: '_cToQnNQMiA', t: 'Montaż odpływu liniowego | SCHEDPOL®', kind: 'Montaż', g: 'odplywy', y: 2019, cats: ['odpływ liniowy'] },

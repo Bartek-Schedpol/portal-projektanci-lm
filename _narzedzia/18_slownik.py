@@ -430,6 +430,8 @@ Montaż brodzika STABILSOUND PLUS® na nośniku z podcięciem panelu | SCHEDPOL�
 Montaż i docinanie brodzika kompozytowego w technologii STABILSOUND PLUS® | Schedpol | Installing and cutting a composite STABILSOUND PLUS® tray | Schedpol | Montajul și tăierea cădiței compozite STABILSOUND PLUS® | Schedpol
 Docinanie brodzika kompozytowego bez bałaganu! Zobacz, jakie to proste! | Cutting a composite tray without the mess — see how it's done | Tăierea cădiței compozite fără mizerie — vezi cum se face
 Brodzik Sensea Ipsilon — montaż | Sensea Ipsilon shower tray — installation | Cădiță de duș Sensea Ipsilon — montaj
+Brodzik Sensea Frigo — zalety produktu | Sensea Frigo shower tray — product benefits | Cădiță de duș Sensea Frigo — avantajele produsului
+Brodzik Schedpol Balans — zalety produktu | Schedpol Balans shower tray — product benefits | Cădiță de duș Schedpol Balans — avantajele produsului
 Metamorfoza łazienki w {n}h z systemem Wall comfort Schedpol | Bathroom makeover in {n}h with the Schedpol Wall Comfort system | Renovarea băii în {n}h cu sistemul Schedpol Wall Comfort
 Metamorfoza łazienki w {n}h z systemem Wall comfort Schedpol + Łazienki dla seniora. | Bathroom makeover in {n}h with the Schedpol Wall Comfort system + bathrooms for seniors | Renovarea băii în {n}h cu sistemul Schedpol Wall Comfort + băi pentru seniori
 Prosta i szybka wymiana wanny na prysznic ze ściankami remontowymi WALL COMFORT | Schedpol® | Quick and simple bath-to-shower replacement with WALL COMFORT renovation panels | Schedpol® | Înlocuire simplă și rapidă a căzii cu duș cu panourile de renovare WALL COMFORT | Schedpol®
